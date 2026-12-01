@@ -911,3 +911,5 @@ That journey launches a session, opens a page, types into an input, clicks a but
 All workspace crates now pass `cargo package --workspace --allow-dirty --no-verify`. Internal path dependencies carry their published version requirements: theMQL `0.2.0`, theDAF `0.3.1`, and theSix `0.5.0` where applicable. The parent crates must be published at compatible versions before publishing dependent theLiGI crates from a clean checkout.
 
 Do not run `cargo publish` blindly or publish the entire workspace as one transaction. Publish the dependency graph in order, first confirming the parent crates are available at the declared versions, then run `cargo package --verify` in a clean checkout for each intended package. The readiness certification is an operational product-readiness result; it is not a legal/compliance certification.
+
+The repository also contains a scheduled publisher at [`.github/workflows/publish-crates.yml`](.github/workflows/publish-crates.yml). It runs every ten minutes, publishes at most one unpublished crate, skips exact versions already present on crates.io, and requires the repository secret `CARGO_REGISTRY_TOKEN`.
