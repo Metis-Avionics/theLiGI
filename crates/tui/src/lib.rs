@@ -460,6 +460,12 @@ impl LocalApplicationPort {
     }
 }
 
+impl Default for LocalApplicationPort {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 #[async_trait]
 impl ApplicationPort for LocalApplicationPort {
     async fn snapshot(&self) -> Result<UiSnapshot, TuiError> {
