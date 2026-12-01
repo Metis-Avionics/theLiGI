@@ -3042,7 +3042,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-acquisition"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "serde",
@@ -3055,7 +3055,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-algorithm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "daf-algorithms",
@@ -3068,7 +3068,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-artifact"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "blake3",
@@ -3081,7 +3081,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-authorization"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "serde",
@@ -3093,7 +3093,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-browser"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3106,7 +3106,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-cache"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "daf-cache",
@@ -3122,7 +3122,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-certification"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "blake3",
  "serde",
@@ -3132,7 +3132,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -3146,7 +3146,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-content"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "serde",
@@ -3159,7 +3159,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-context"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "theligi-core",
@@ -3169,7 +3169,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "daf-core",
  "serde",
@@ -3180,7 +3180,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-data-access"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "daf-application",
@@ -3198,7 +3198,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-desktop"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "theligi-server",
@@ -3210,7 +3210,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-document"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "serde",
@@ -3220,7 +3220,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-evidence"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "blake3",
@@ -3234,7 +3234,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-factory"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "theligi-algorithm",
@@ -3250,7 +3250,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-feedback"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3264,7 +3264,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-graph"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "serde",
@@ -3277,7 +3277,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-http"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "daf-http",
  "reqwest",
@@ -3288,7 +3288,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-inference"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "serde",
@@ -3301,7 +3301,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-instagram"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3314,7 +3314,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-knowledge"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "dashmap",
@@ -3328,7 +3328,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-linkedin"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3341,7 +3341,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-message"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -3354,7 +3354,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-observability"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "chrono",
  "serde",
@@ -3368,7 +3368,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-platform"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3380,7 +3380,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-query"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -3392,7 +3392,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-repository"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "daf-repository",
@@ -3407,7 +3407,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-rig-agentic"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "loom",
@@ -3420,7 +3420,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-runtime"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "serde",
@@ -3435,7 +3435,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-scheduler"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3447,7 +3447,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-schema"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "theligi-core",
@@ -3457,7 +3457,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-security"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "thiserror 1.0.69",
@@ -3468,7 +3468,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-server"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "theligi-platform",
@@ -3479,7 +3479,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-sparql"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "serde",
@@ -3491,7 +3491,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-telemetry"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3505,7 +3505,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-topic"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "serde",
@@ -3518,7 +3518,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-tui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -3533,7 +3533,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-validation"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "serde",
@@ -3547,7 +3547,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-x"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -3560,7 +3560,7 @@ dependencies = [
 
 [[package]]
 name = "theligi-xtask"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "clap",

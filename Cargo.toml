@@ -69,12 +69,12 @@ loom = "0.7.2"
 chrono = { version = "0.4", features = ["serde"] }
 blake3 = "1.5"
 dashmap = "6.1"
-theligi-browser = { version = "0.1.0", path = "crates/browser" }
-theligi-document = { version = "0.1.0", path = "crates/document" }
-theligi-http = { version = "0.1.0", path = "crates/http" }
-theligi-platform = { version = "0.1.0", path = "crates/platform" }
-theligi-server = { version = "0.1.0", path = "crates/server" }
-theligi-telemetry = { version = "0.1.0", path = "crates/telemetry" }
+theligi-browser = { version = "0.1.1", path = "crates/browser" }
+theligi-document = { version = "0.1.1", path = "crates/document" }
+theligi-http = { version = "0.1.1", path = "crates/http" }
+theligi-platform = { version = "0.1.1", path = "crates/platform" }
+theligi-server = { version = "0.1.1", path = "crates/server" }
+theligi-telemetry = { version = "0.1.1", path = "crates/telemetry" }
 
 # Parent architecture inheritance
 themql-core = { version = "0.2.0", path = "../../theMQL/crates/themql-core", package = "themql-core" }
