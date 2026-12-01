@@ -3,6 +3,7 @@ name = "theligi-algorithm"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
+description = "Rust-native theLiGI component."
 
 [dependencies]
 uuid = { workspace = true, features = ["v4", "serde"] }
