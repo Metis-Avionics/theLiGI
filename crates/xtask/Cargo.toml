@@ -1,0 +1,17 @@
+[package]
+name = "theligi-xtask"
+version = "0.1.1"
+edition = "2024"
+license = "MIT"
+description = "Rust-native theLiGI component."
+
+[[bin]]
+name = "xtask"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+theligi-certification = { version = "0.1.0", path = "../certification" }

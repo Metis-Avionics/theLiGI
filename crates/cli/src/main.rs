@@ -17,6 +17,10 @@ pub enum Commands {
     Serve,
     /// Run the desktop.
     Desktop,
+    /// Run the terminal UI.
+    Tui,
+    /// Run the beta-readiness certification gates.
+    Certify,
 }
 
 pub async fn run() -> anyhow::Result<()> {
@@ -27,8 +31,21 @@ pub async fn run() -> anyhow::Result<()> {
             Ok(())
         }
         Commands::Desktop => {
-            println!("Starting desktop...");
+            theligi_tui::run_unconfigured().await?;
             Ok(())
+        }
+        Commands::Tui => {
+            theligi_tui::run_unconfigured().await?;
+            Ok(())
+        }
+        Commands::Certify => {
+            let report = theligi_certification::certify_beta();
+            println!("{}", serde_json::to_string_pretty(&report)?);
+            if report.is_passed() {
+                Ok(())
+            } else {
+                Err(anyhow::anyhow!("beta certification did not pass"))
+            }
         }
     }
 }

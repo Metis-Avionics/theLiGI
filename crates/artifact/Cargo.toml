@@ -1,8 +1,9 @@
 [package]
 name = "theligi-artifact"
-version = "0.1.0"
-edition = "2021"
+version = "0.1.1"
+edition = "2024"
 license = "MIT"
+description = "Rust-native theLiGI component."
 
 [lib]
 crate-type = ["rlib"]
@@ -14,4 +15,4 @@ serde = { workspace = true }
 uuid = { workspace = true }
 async-trait = { workspace = true }
 blake3 = { workspace = true }
-themql-artifact = { path = "../../../theMQL/crates/themql-artifact", package = "themql-artifact" }
+themql-artifact = { version = "0.2.0", path = "../../../theMQL/crates/themql-artifact", package = "themql-artifact" }

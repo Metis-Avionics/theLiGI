@@ -1,16 +1,17 @@
 [package]
 name = "theligi-query"
-version = "0.1.0"
-edition = "2021"
+version = "0.1.1"
+edition = "2024"
 license = "MIT"
+description = "Rust-native theLiGI component."
 
 [lib]
 crate-type = ["rlib"]
 
 [dependencies]
-theligi-core = { path = "../core" }
-theligi-context = { path = "../context" }
+theligi-core = { version = "0.1.0", path = "../core" }
+theligi-context = { version = "0.1.0", path = "../context" }
 serde = { workspace = true, features = ["derive"] }
 thiserror = { workspace = true }
 serde_json = { workspace = true }
-themql-query = { path = "../../../theMQL/crates/themql-query", package = "themql-query" }
+themql-query = { version = "0.2.0", path = "../../../theMQL/crates/themql-query", package = "themql-query" }

@@ -17,5 +17,7 @@ pub fn add_provenance(node: &mut EvidenceNode, record: ProvenanceRecord) -> Evid
 ///
 /// Returns `EvidenceError::Provenance` if the chain cannot be verified.
 pub fn verify_lineage(_node_id: EvidenceNodeId) -> EvidenceResult<Vec<ProvenanceRecord>> {
-    Ok(Vec::new())
+    Err(crate::EvidenceError::Provenance(
+        "lineage store is not configured".to_owned(),
+    ))
 }

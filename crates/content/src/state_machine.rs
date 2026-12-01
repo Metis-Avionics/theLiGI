@@ -190,12 +190,12 @@ pub fn validate_stream_edge(
     if !contract.append_only {
         return Ok(());
     }
-    if let Some(latest) = latest_timestamp_ms {
-        if edge_timestamp_ms < latest {
-            return Err(ContentError::Edge(
-                "append_only violation: edge timestamp older than latest".into(),
-            ));
-        }
+    if let Some(latest) = latest_timestamp_ms
+        && edge_timestamp_ms < latest
+    {
+        return Err(ContentError::Edge(
+            "append_only violation: edge timestamp older than latest".into(),
+        ));
     }
     Ok(())
 }

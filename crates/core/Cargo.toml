@@ -1,8 +1,9 @@
 [package]
 name = "theligi-core"
-version = "0.1.0"
-edition = "2021"
+version = "0.1.1"
+edition = "2024"
 license = "MIT"
+description = "Rust-native theLiGI component."
 
 [lib]
 crate-type = ["rlib"]
@@ -11,5 +12,5 @@ crate-type = ["rlib"]
 serde = { workspace = true, features = ["derive"] }
 uuid = { workspace = true, features = ["v4", "serde"] }
 thiserror = { workspace = true }
-themql-core = { path = "../../../theMQL/crates/themql-core", package = "themql-core" }
-daf-core = { path = "../../../theDAF/crates/daf-core", package = "daf-core" }
+themql-core = { version = "0.2.0", path = "../../../theMQL/crates/themql-core", package = "themql-core" }
+daf-core = { version = "0.3.1", path = "../../../theDAF/crates/daf-core", package = "daf-core" }

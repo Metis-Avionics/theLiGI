@@ -1,8 +1,9 @@
 [package]
 name = "theligi-algorithm"
-version = "0.1.0"
-edition = "2021"
+version = "0.1.1"
+edition = "2024"
 license = "MIT"
+description = "Rust-native theLiGI component."
 
 [dependencies]
 uuid = { workspace = true, features = ["v4", "serde"] }
@@ -11,7 +12,7 @@ serde = { workspace = true, features = ["derive"] }
 tokio = { workspace = true, features = ["sync"] }
 tracing = { workspace = true }
 async-trait = { workspace = true }
-daf-algorithms = { path = "../../../theDAF/crates/daf-algorithms", package = "daf-algorithms" }
+daf-algorithms = { version = "0.3.1", path = "../../../theDAF/crates/daf-algorithms", package = "daf-algorithms" }
 
 [lib]
 crate-type = ["rlib"]

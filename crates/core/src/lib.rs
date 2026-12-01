@@ -17,6 +17,7 @@
 //!   - `ResourceIdentity`, `Lineage`, `SchemaVersion`
 //!   - `CoreError`
 
+#[allow(deprecated)]
 pub use daf_core::{CacheEntry, ResourceId, Tier, UserId};
 pub use themql_core::{
     CausationId, CorrelationId, Message, MessageId, Metadata, Operation, Payload, Subject, TraceId,

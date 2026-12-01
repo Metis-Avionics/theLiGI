@@ -62,7 +62,7 @@ pub trait Cache: Send + Sync + 'static {
     type Value: Send + Sync + 'static;
 
     async fn get(&self, key: &CacheKey, tier: CacheTier)
-        -> Result<Option<Self::Value>, CacheError>;
+    -> Result<Option<Self::Value>, CacheError>;
 
     async fn set(
         &self,

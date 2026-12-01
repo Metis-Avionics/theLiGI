@@ -1,8 +1,9 @@
 [package]
 name = "theligi-cache"
-version = "0.1.0"
-edition = "2021"
+version = "0.1.1"
+edition = "2024"
 license = "MIT"
+description = "Rust-native theLiGI component."
 
 [dependencies]
 uuid = { workspace = true, features = ["v4", "serde"] }
@@ -13,8 +14,8 @@ tokio = { workspace = true }
 tracing = { workspace = true }
 async-trait = { workspace = true }
 dashmap = { workspace = true }
-daf-core = { path = "../../../theDAF/crates/daf-core", package = "daf-core" }
-daf-cache = { path = "../../../theDAF/crates/daf-cache", package = "daf-cache" }
+daf-core = { version = "0.3.1", path = "../../../theDAF/crates/daf-core", package = "daf-core" }
+daf-cache = { version = "0.3.1", path = "../../../theDAF/crates/daf-cache", package = "daf-cache" }
 
 [lib]
 crate-type = ["rlib"]

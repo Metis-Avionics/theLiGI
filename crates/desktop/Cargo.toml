@@ -1,16 +1,18 @@
 [package]
 name = "theligi-desktop"
-version = "0.1.0"
-edition = "2021"
+version = "0.1.1"
+edition = "2024"
 license = "MIT"
+description = "Rust-native theLiGI component."
 
 [[bin]]
 name = "theligi-desktop"
 path = "src/main.rs"
 
 [dependencies]
-theligi-server = { path = "../server" }
+theligi-server = { version = "0.1.0", path = "../server" }
 tokio = { workspace = true }
 thiserror = { workspace = true }
 serde = { workspace = true }
 tracing = { workspace = true }
+theligi-tui = { version = "0.1.0", path = "../tui" }

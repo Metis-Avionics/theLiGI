@@ -38,11 +38,15 @@ members = [
     "crates/server",
     "crates/cli",
     "crates/desktop",
+    "crates/tui",
+    "crates/certification",
+    "crates/rig_agentic",
+    "crates/xtask",
 ]
 
 [workspace.package]
-edition = "2021"
-rust-version = "1.75"
+edition = "2024"
+rust-version = "1.100"
 license = "MIT"
 
 [workspace.dependencies]
@@ -57,30 +61,35 @@ anyhow = "1.0"
 reqwest = { version = "0.11", default-features = false, features = ["json", "rustls-tls", "rustls-tls-webpki-roots"] }
 async-trait = "0.1"
 clap = { version = "4.4", features = ["derive"] }
+ratatui = "0.30.2"
+crossterm = "0.29"
+rig-core = "0.47.1"
+proptest = "1.12"
+loom = "0.7.2"
 chrono = { version = "0.4", features = ["serde"] }
 blake3 = "1.5"
 dashmap = "6.1"
-theligi-browser = { path = "crates/browser" }
-theligi-document = { path = "crates/document" }
-theligi-http = { path = "crates/http" }
-theligi-platform = { path = "crates/platform" }
-theligi-server = { path = "crates/server" }
-theligi-telemetry = { path = "crates/telemetry" }
+theligi-browser = { version = "0.1.1", path = "crates/browser" }
+theligi-document = { version = "0.1.1", path = "crates/document" }
+theligi-http = { version = "0.1.1", path = "crates/http" }
+theligi-platform = { version = "0.1.1", path = "crates/platform" }
+theligi-server = { version = "0.1.1", path = "crates/server" }
+theligi-telemetry = { version = "0.1.1", path = "crates/telemetry" }
 
 # Parent architecture inheritance
-themql-core = { path = "../../theMQL/crates/themql-core", package = "themql-core" }
-themql-message = { path = "../../theMQL/crates/themql-message", package = "themql-message" }
-themql-query = { path = "../../theMQL/crates/themql-query", package = "themql-query" }
-themql-runtime = { path = "../../theMQL/crates/themql-runtime", package = "themql-runtime" }
-themql-telemetry = { path = "../../theMQL/crates/themql-telemetry", package = "themql-telemetry" }
-themql-artifact = { path = "../../theMQL/crates/themql-artifact", package = "themql-artifact" }
-themql-schema = { path = "../../theMQL/crates/themql-schema", package = "themql-schema" }
+themql-core = { version = "0.2.0", path = "../../theMQL/crates/themql-core", package = "themql-core" }
+themql-message = { version = "0.2.0", path = "../../theMQL/crates/themql-message", package = "themql-message" }
+themql-query = { version = "0.2.0", path = "../../theMQL/crates/themql-query", package = "themql-query" }
+themql-runtime = { version = "0.2.0", path = "../../theMQL/crates/themql-runtime", package = "themql-runtime" }
+themql-telemetry = { version = "0.2.0", path = "../../theMQL/crates/themql-telemetry", package = "themql-telemetry" }
+themql-artifact = { version = "0.2.0", path = "../../theMQL/crates/themql-artifact", package = "themql-artifact" }
+themql-schema = { version = "0.2.0", path = "../../theMQL/crates/themql-schema", package = "themql-schema" }
 
-daf-core = { path = "../../theDAF/crates/daf-core", package = "daf-core" }
-daf-repository = { path = "../../theDAF/crates/daf-repository", package = "daf-repository" }
-daf-cache = { path = "../../theDAF/crates/daf-cache", package = "daf-cache" }
-daf-algorithms = { path = "../../theDAF/crates/daf-algorithms", package = "daf-algorithms" }
-daf-runtime = { path = "../../theDAF/crates/daf-runtime", package = "daf-runtime" }
-daf-messaging = { path = "../../theDAF/crates/daf-messaging", package = "daf-messaging" }
-daf-http = { path = "../../theDAF/crates/daf-http", package = "daf-http" }
-daf-application = { path = "../../theDAF/crates/daf-application", package = "daf-application" }
+daf-core = { version = "0.3.1", path = "../../theDAF/crates/daf-core", package = "daf-core" }
+daf-repository = { version = "0.3.1", path = "../../theDAF/crates/daf-repository", package = "daf-repository" }
+daf-cache = { version = "0.3.1", path = "../../theDAF/crates/daf-cache", package = "daf-cache" }
+daf-algorithms = { version = "0.3.1", path = "../../theDAF/crates/daf-algorithms", package = "daf-algorithms" }
+daf-runtime = { version = "0.3.1", path = "../../theDAF/crates/daf-runtime", package = "daf-runtime" }
+daf-messaging = { version = "0.3.1", path = "../../theDAF/crates/daf-messaging", package = "daf-messaging" }
+daf-http = { version = "0.3.1", path = "../../theDAF/crates/daf-http", package = "daf-http" }
+daf-application = { version = "0.3.1", path = "../../theDAF/crates/daf-application", package = "daf-application" }

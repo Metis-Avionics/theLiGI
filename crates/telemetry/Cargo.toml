@@ -1,8 +1,9 @@
 [package]
 name = "theligi-telemetry"
-version = "0.1.0"
-edition = "2021"
+version = "0.1.1"
+edition = "2024"
 license = "MIT"
+description = "Rust-native theLiGI component."
 
 [lib]
 crate-type = ["rlib"]
@@ -15,4 +16,4 @@ serde_json = { workspace = true }
 uuid = { workspace = true }
 async-trait = { workspace = true }
 chrono = { workspace = true }
-themql-telemetry = { path = "../../../theMQL/crates/themql-telemetry", package = "themql-telemetry" }
+themql-telemetry = { version = "0.2.0", path = "../../../theMQL/crates/themql-telemetry", package = "themql-telemetry" }

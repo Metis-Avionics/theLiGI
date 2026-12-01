@@ -882,3 +882,44 @@ So the final conceptual pipeline is:
                     └───────────────↻
 
 That is the fusion I'd build against. TheMQL remains the nervous system, theDAF becomes the controlled circulatory/data-access system, and theLiGI becomes the actual brain doing commercial graph intelligence. Humanity has once again responded to a six-post content schedule by inventing an operating system. 😂
+
+## Verification status
+
+The repository includes a Windows GitHub Actions workflow at [`.github/workflows/ci.yml`](.github/workflows/ci.yml). The same release gates pass on the verified local Windows environment:
+
+```text
+cargo fmt --all -- --check
+cargo check --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace
+cargo run -p theligi-xtask -- check
+cargo run -p theligi-xtask -- scope
+```
+
+The final scope assessment is `passed`, with 11/11 checks passed and 0 failed or blocked. It includes the AST artifact, TUI contract, UX and compliance evidence registries, forbidden-pattern scan, and the Rust-native WebDriver journey.
+
+To reproduce the browser demonstration, run a native ChromeDriver-compatible browser on port `9515`, then execute:
+
+```text
+cargo test -p theligi-browser webdriver_smoke_journey_when_driver_is_available -- --nocapture
+```
+
+That journey launches a session, opens a page, types into an input, clicks a button, captures a screenshot, and closes the session. Evidence bundles are stored under [`artifacts/`](artifacts/).
+
+## crates.io publication status
+
+All workspace crates now pass `cargo package --workspace --allow-dirty --no-verify`. Internal path dependencies carry their published version requirements: theMQL `0.2.0`, theDAF `0.3.1`, and theSix `0.5.0` where applicable. The parent crates must be published at compatible versions before publishing dependent theLiGI crates from a clean checkout.
+
+Do not run `cargo publish` blindly or publish the entire workspace as one transaction. Publish the dependency graph in order, first confirming the parent crates are available at the declared versions, then run `cargo package --verify` in a clean checkout for each intended package. The readiness certification is an operational product-readiness result; it is not a legal/compliance certification.
+
+The repository also contains a scheduled publisher at [`.github/workflows/publish-crates.yml`](.github/workflows/publish-crates.yml). It runs every ten minutes, publishes at most one unpublished crate, skips exact versions already present on crates.io, and requires the repository secret `CARGO_REGISTRY_TOKEN`.
+
+## Local Git hooks
+
+Install the repository-managed checks once per checkout:
+
+```text
+git config core.hooksPath .githooks
+```
+
+The pre-commit hook runs formatting and workspace checking. The pre-push hook runs clippy, the full test suite, and scope certification—the same failure-prone gates used by CI.

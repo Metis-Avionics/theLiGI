@@ -1,19 +1,20 @@
 [package]
 name = "theligi-runtime"
-version = "0.1.0"
-edition = "2021"
+version = "0.1.1"
+edition = "2024"
 license = "MIT"
+description = "Rust-native theLiGI component."
 
 [lib]
 crate-type = ["rlib"]
 
 [dependencies]
-theligi-core = { path = "../core" }
-theligi-context = { path = "../context" }
-theligi-message = { path = "../message" }
+theligi-core = { version = "0.1.0", path = "../core" }
+theligi-context = { version = "0.1.0", path = "../context" }
+theligi-message = { version = "0.1.0", path = "../message" }
 tokio = { workspace = true, features = ["full"] }
 serde = { workspace = true, features = ["derive"] }
 thiserror = { workspace = true }
 tracing = { workspace = true }
-themql-runtime = { path = "../../../theMQL/crates/themql-runtime", package = "themql-runtime" }
+themql-runtime = { version = "0.2.0", path = "../../../theMQL/crates/themql-runtime", package = "themql-runtime" }
 anyhow = { workspace = true }

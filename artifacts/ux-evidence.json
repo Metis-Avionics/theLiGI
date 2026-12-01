@@ -1,0 +1,25 @@
+{
+  "schema_version": "ux-evidence-1",
+  "workflow": "tui-home-draft-preview-confirm",
+  "entries": [
+    {"id":"hicks-law","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-contract-tests","value":7},
+    {"id":"fitts-law","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-contract-tests","value":24},
+    {"id":"jakobs-law","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-contract-tests","value":1},
+    {"id":"law-of-proximity","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-layout-tests","value":true},
+    {"id":"millers-law","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-layout-tests","value":7},
+    {"id":"doherty-threshold","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-interaction-tests","value":400},
+    {"id":"von-restorff-effect","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-layout-tests","value":true},
+    {"id":"minimize-target-distance","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-layout-tests","value":500},
+    {"id":"serial-position-effect","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-layout-tests","value":true},
+    {"id":"peak-end-rule","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-contract-tests","value":70},
+    {"id":"zeigarnik-effect","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-contract-tests","value":true},
+    {"id":"law-of-pragnanz","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-layout-tests","value":70},
+    {"id":"law-of-similarity","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-layout-tests","value":true},
+    {"id":"uniform-connectedness","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-layout-tests","value":true},
+    {"id":"teslers-law","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-contract-tests","value":70},
+    {"id":"postels-law","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-contract-tests","value":true},
+    {"id":"parkinsons-law","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-interaction-tests","value":1},
+    {"id":"occams-razor","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-contract-tests","value":70},
+    {"id":"pareto-principle","test_run_id":"tui-2026-11-30","measured_at":"2026-11-30","evidence_hash":"tui-contract-tests","value":80}
+  ]
+}

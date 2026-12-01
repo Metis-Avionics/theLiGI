@@ -1,0 +1,15 @@
+[package]
+name = "theligi-certification"
+version = "0.1.1"
+edition = "2024"
+license = "MIT"
+description = "Rust-native theLiGI component."
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+syn = { version = "2.0", features = ["full", "visit"] }
+blake3 = { workspace = true }
+
+[lib]
+crate-type = ["rlib"]

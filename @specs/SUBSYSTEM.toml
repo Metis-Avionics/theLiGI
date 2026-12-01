@@ -606,6 +606,13 @@ forbidden = [
     "secrets_in_logs"
 ]
 
+[security.ux]
+owner = "theligi-security::ux"
+fail_closed = true
+evidence_required = true
+scope_manager_measurements_required = true
+usability_research_remains_required = true
+
 # ============================================================
 # Observability
 # ============================================================

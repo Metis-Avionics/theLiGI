@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -eu
+
+echo 'Running clippy...'
+cargo clippy --workspace --all-targets -- -D warnings
+echo 'Running tests...'
+cargo test --workspace
+echo 'Running scope certification...'
+cargo run -p theligi-xtask -- scope

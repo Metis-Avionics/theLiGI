@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -eu
+
+echo 'Running format check...'
+cargo fmt --all -- --check
+echo 'Running workspace check...'
+cargo check --workspace
+echo 'Running crates.io package check...'
+cargo package --workspace --allow-dirty --no-verify
