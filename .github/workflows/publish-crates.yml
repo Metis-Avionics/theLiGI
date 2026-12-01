@@ -55,10 +55,12 @@ jobs:
 
           for crate in "${crates[@]}"; do
             version=$(cargo metadata --no-deps --format-version 1 | jq -r --arg crate "$crate" '.packages[] | select(.name == $crate) | .version')
-            if curl --fail --silent --show-error "https://crates.io/api/v1/crates/$crate/$version" > /dev/null; then
-              echo "$crate $version already exists; skipping"
-              continue
-            fi
+            status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "https://crates.io/api/v1/crates/$crate/$version")
+            case "$status" in
+              200) echo "$crate $version already exists; skipping"; continue ;;
+              404) ;;
+              *) echo "crates.io lookup for $crate $version returned HTTP $status"; exit 1 ;;
+            esac
             echo "Publishing $crate $version"
             cargo publish --locked -p "$crate"
             exit 0
