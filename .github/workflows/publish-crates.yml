@@ -55,7 +55,9 @@ jobs:
 
           for crate in "${crates[@]}"; do
             version=$(cargo metadata --no-deps --format-version 1 | jq -r --arg crate "$crate" '.packages[] | select(.name == $crate) | .version')
-            status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "https://crates.io/api/v1/crates/$crate/$version")
+            status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+              --user-agent 'theLiGI-crates-publisher/0.1 (https://github.com/Metis-Avionics/theLiGI)' \
+              "https://crates.io/api/v1/crates/$crate/$version")
             case "$status" in
               200) echo "$crate $version already exists; skipping"; continue ;;
               404) ;;
