@@ -133,10 +133,10 @@ pub fn should_rollback(
 /// Detect metric regression by comparing baseline to current.
 fn regression_detected(baseline: &HashMap<String, f64>, current: &HashMap<String, f64>) -> bool {
     for (key, baseline_value) in baseline.iter() {
-        if let Some(current_value) = current.get(key) {
-            if *current_value < baseline_value * 0.8 {
-                return true;
-            }
+        if let Some(current_value) = current.get(key)
+            && *current_value < baseline_value * 0.8
+        {
+            return true;
         }
     }
     false

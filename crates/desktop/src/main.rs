@@ -15,7 +15,9 @@ pub type Result<T> = std::result::Result<T, DesktopError>;
 /// Start the desktop application.
 pub async fn run() -> Result<()> {
     tracing::info!("theligi-desktop starting");
-    Ok(())
+    theligi_tui::run_unconfigured()
+        .await
+        .map_err(|error| DesktopError::Start(error.to_string()))
 }
 
 #[tokio::main]

@@ -281,7 +281,7 @@ mod tests {
         let series = ContentSeries::new("AI Trends", "Exploring AI trends");
         assert_eq!(series.title, "AI Trends");
         assert_eq!(series.thesis, "Exploring AI trends");
-        assert!(series.post_ids.is_empty());
+        assert_eq!(series.post_ids.len(), 0);
     }
 
     #[test]
@@ -295,7 +295,7 @@ mod tests {
     fn topic_node_creation() {
         let topic = TopicNode::new("AI");
         assert_eq!(topic.label, "AI");
-        assert!(topic.embedding.is_empty());
+        assert_eq!(topic.embedding.len(), 0);
     }
 
     #[test]

@@ -25,11 +25,15 @@ impl Platform for InstagramAdapter {
     }
 
     async fn resolve_identity(&self) -> PlatformResult<Identity> {
-        unimplemented!("Instagram identity resolution not yet implemented")
+        Err(PlatformError::NotFound(
+            "Instagram identity provider is not configured".into(),
+        ))
     }
 
     async fn publish(&self, _content: &Content) -> PlatformResult<Uuid> {
-        unimplemented!("Instagram publish not yet implemented")
+        Err(PlatformError::Publish(
+            "Instagram publisher is not configured".into(),
+        ))
     }
 
     async fn schedule(
@@ -37,25 +41,35 @@ impl Platform for InstagramAdapter {
         _content: &Content,
         _when: chrono::DateTime<chrono::Utc>,
     ) -> PlatformResult<Uuid> {
-        unimplemented!("Instagram schedule not yet implemented")
+        Err(PlatformError::Schedule(
+            "Instagram scheduler is not configured".into(),
+        ))
     }
 
     async fn delete(&self, _content_id: Uuid) -> PlatformResult<()> {
-        unimplemented!("Instagram delete not yet implemented")
+        Err(PlatformError::Delete(
+            "Instagram deleter is not configured".into(),
+        ))
     }
 
     async fn fetch_content(&self, _content_id: Uuid) -> PlatformResult<String> {
-        unimplemented!("Instagram fetch_content not yet implemented")
+        Err(PlatformError::Fetch(
+            "Instagram content reader is not configured".into(),
+        ))
     }
 
     async fn fetch_interactions(&self, _content_id: Uuid) -> PlatformResult<Vec<String>> {
-        unimplemented!("Instagram fetch_interactions not yet implemented")
+        Err(PlatformError::Fetch(
+            "Instagram interaction reader is not configured".into(),
+        ))
     }
 
     async fn fetch_metrics(
         &self,
         _content_id: Uuid,
     ) -> PlatformResult<std::collections::HashMap<String, f64>> {
-        unimplemented!("Instagram fetch_metrics not yet implemented")
+        Err(PlatformError::Fetch(
+            "Instagram metrics reader is not configured".into(),
+        ))
     }
 }

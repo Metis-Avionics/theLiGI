@@ -17,7 +17,7 @@ pub enum XError {
 
 pub type Result<T> = std::result::Result<T, XError>;
 
-/// Stub X/Twitter adapter.
+/// X/Twitter adapter; unsupported operations fail explicitly until configured.
 pub struct XAdapter;
 
 #[async_trait::async_trait]
@@ -27,11 +27,15 @@ impl Platform for XAdapter {
     }
 
     async fn resolve_identity(&self) -> PlatformResult<Identity> {
-        unimplemented!("X identity resolution not yet implemented")
+        Err(PlatformError::NotFound(
+            "X identity provider is not configured".into(),
+        ))
     }
 
     async fn publish(&self, _content: &Content) -> PlatformResult<Uuid> {
-        unimplemented!("X publish not yet implemented")
+        Err(PlatformError::Publish(
+            "X publisher is not configured".into(),
+        ))
     }
 
     async fn schedule(
@@ -39,25 +43,33 @@ impl Platform for XAdapter {
         _content: &Content,
         _when: chrono::DateTime<chrono::Utc>,
     ) -> PlatformResult<Uuid> {
-        unimplemented!("X schedule not yet implemented")
+        Err(PlatformError::Schedule(
+            "X scheduler is not configured".into(),
+        ))
     }
 
     async fn delete(&self, _content_id: Uuid) -> PlatformResult<()> {
-        unimplemented!("X delete not yet implemented")
+        Err(PlatformError::Delete("X deleter is not configured".into()))
     }
 
     async fn fetch_content(&self, _content_id: Uuid) -> PlatformResult<String> {
-        unimplemented!("X fetch_content not yet implemented")
+        Err(PlatformError::Fetch(
+            "X content reader is not configured".into(),
+        ))
     }
 
     async fn fetch_interactions(&self, _content_id: Uuid) -> PlatformResult<Vec<String>> {
-        unimplemented!("X fetch_interactions not yet implemented")
+        Err(PlatformError::Fetch(
+            "X interaction reader is not configured".into(),
+        ))
     }
 
     async fn fetch_metrics(
         &self,
         _content_id: Uuid,
     ) -> PlatformResult<std::collections::HashMap<String, f64>> {
-        unimplemented!("X fetch_metrics not yet implemented")
+        Err(PlatformError::Fetch(
+            "X metrics reader is not configured".into(),
+        ))
     }
 }

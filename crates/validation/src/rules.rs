@@ -7,8 +7,10 @@ use theligi_content::{SeriesState, SeriesStateMachine, TopicStreamContract};
 /// # Errors
 ///
 /// Returns `ValidationError::Invariant` if validation fails.
-pub fn validate_post_count(_series_id: SeriesId, _expected: usize) -> ValidationResultType<bool> {
-    Ok(true)
+pub fn validate_post_count(series_id: SeriesId, _expected: usize) -> ValidationResultType<bool> {
+    Err(crate::ValidationError::Invariant(format!(
+        "cannot validate post count for {series_id} without materialized posts"
+    )))
 }
 
 /// Validate that all posts share a common topic.
@@ -16,8 +18,10 @@ pub fn validate_post_count(_series_id: SeriesId, _expected: usize) -> Validation
 /// # Errors
 ///
 /// Returns `ValidationError::Invariant` if validation fails.
-pub fn validate_shared_topic(_series_id: SeriesId) -> ValidationResultType<bool> {
-    Ok(true)
+pub fn validate_shared_topic(series_id: SeriesId) -> ValidationResultType<bool> {
+    Err(crate::ValidationError::Invariant(format!(
+        "cannot validate topic lock for {series_id} without materialized posts"
+    )))
 }
 
 /// Validate that all posts share a common thesis.
@@ -25,8 +29,10 @@ pub fn validate_shared_topic(_series_id: SeriesId) -> ValidationResultType<bool>
 /// # Errors
 ///
 /// Returns `ValidationError::Invariant` if validation fails.
-pub fn validate_shared_thesis(_series_id: SeriesId) -> ValidationResultType<bool> {
-    Ok(true)
+pub fn validate_shared_thesis(series_id: SeriesId) -> ValidationResultType<bool> {
+    Err(crate::ValidationError::Invariant(format!(
+        "cannot validate thesis lock for {series_id} without materialized posts"
+    )))
 }
 
 /// Validate causal consistency between claims.
@@ -34,8 +40,10 @@ pub fn validate_shared_thesis(_series_id: SeriesId) -> ValidationResultType<bool
 /// # Errors
 ///
 /// Returns `ValidationError::Invariant` if validation fails.
-pub fn validate_causal_consistency(_series_id: SeriesId) -> ValidationResultType<bool> {
-    Ok(true)
+pub fn validate_causal_consistency(series_id: SeriesId) -> ValidationResultType<bool> {
+    Err(crate::ValidationError::Invariant(format!(
+        "cannot validate causal consistency for {series_id} without materialized graph"
+    )))
 }
 
 /// Validate provenance lineage for all artifacts.
@@ -43,8 +51,10 @@ pub fn validate_causal_consistency(_series_id: SeriesId) -> ValidationResultType
 /// # Errors
 ///
 /// Returns `ValidationError::Invariant` if validation fails.
-pub fn validate_lineage(_series_id: SeriesId) -> ValidationResultType<bool> {
-    Ok(true)
+pub fn validate_lineage(series_id: SeriesId) -> ValidationResultType<bool> {
+    Err(crate::ValidationError::Invariant(format!(
+        "cannot validate lineage for {series_id} without materialized artifacts"
+    )))
 }
 
 /// Validate series state machine transitions.
@@ -69,8 +79,10 @@ pub fn validate_state_machine(
 /// # Errors
 ///
 /// Returns `ValidationError::Invariant` if the DAG is invalid.
-pub fn validate_causal_dag(_series_id: SeriesId) -> ValidationResultType<bool> {
-    Ok(true)
+pub fn validate_causal_dag(series_id: SeriesId) -> ValidationResultType<bool> {
+    Err(crate::ValidationError::Invariant(format!(
+        "cannot validate causal DAG for {series_id} without materialized graph"
+    )))
 }
 
 /// Validate topic stream append-only contract.
@@ -79,10 +91,19 @@ pub fn validate_causal_dag(_series_id: SeriesId) -> ValidationResultType<bool> {
 ///
 /// Returns `ValidationError::Invariant` if the contract is violated.
 pub fn validate_topic_stream_append_only(
-    _series_id: SeriesId,
-    _contract: &TopicStreamContract,
+    series_id: SeriesId,
+    contract: &TopicStreamContract,
 ) -> ValidationResultType<bool> {
-    Ok(true)
+    if contract.append_only
+        && contract.chronological_adjacency_auto_maintained
+        && contract.windowed_query_bounds_enforced
+    {
+        Ok(true)
+    } else {
+        Err(crate::ValidationError::Invariant(format!(
+            "topic stream contract for {series_id} is not append-only and bounded"
+        )))
+    }
 }
 
 /// Run all invariants against a series and return a violation list.
@@ -91,5 +112,7 @@ pub fn validate_topic_stream_append_only(
 ///
 /// Returns `ValidationError::Invariant` if any rule fails.
 pub fn run_all_rules(series_id: SeriesId) -> ValidationResultType<ValidationResult> {
-    Ok(ValidationResult::ok(series_id))
+    Err(crate::ValidationError::Invariant(format!(
+        "cannot validate series {series_id} without its materialized graph"
+    )))
 }

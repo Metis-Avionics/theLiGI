@@ -1,7 +1,7 @@
 [package]
 name = "theligi-server"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 license = "MIT"
 
 [[bin]]
@@ -9,7 +9,7 @@ name = "theligi-server"
 path = "src/main.rs"
 
 [dependencies]
-theligi-platform = { path = "../platform" }
+theligi-platform = { version = "0.1.0", path = "../platform" }
 tokio = { workspace = true }
 thiserror = { workspace = true }
 serde = { workspace = true }

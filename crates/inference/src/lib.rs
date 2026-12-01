@@ -105,7 +105,7 @@ pub trait InferenceEngine: Send + Sync {
     async fn node_embedding(&self, input: &InferenceInput) -> InferenceResult<Vec<NodeEmbedding>>;
 
     async fn link_prediction(&self, input: &InferenceInput)
-        -> InferenceResult<Vec<LinkPrediction>>;
+    -> InferenceResult<Vec<LinkPrediction>>;
 
     async fn topic_ranking(&self, input: &InferenceInput) -> InferenceResult<Vec<TopicRanking>>;
 

@@ -1,7 +1,7 @@
 [package]
 name = "theligi-knowledge"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 license = "MIT"
 
 [dependencies]
@@ -12,6 +12,7 @@ thiserror = { workspace = true }
 async-trait = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }
+dashmap = { workspace = true }
 
 [lib]
 crate-type = ["rlib"]

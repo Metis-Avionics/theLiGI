@@ -1,6 +1,8 @@
 use std::sync::Arc;
 use theligi_algorithm::{Algorithm, AlgorithmError};
-use theligi_authorization::{AuthorizationContext, AuthorizationError, AuthorizationProvider};
+use theligi_authorization::{
+    AuthorizationContext, AuthorizationDecision, AuthorizationError, AuthorizationProvider,
+};
 use theligi_cache::{Cache, CacheError};
 use theligi_repository::{Repository, RepositoryError};
 use thiserror::Error;
@@ -92,9 +94,15 @@ where
         context: &AuthorizationContext,
         _request: Self::Request,
     ) -> Result<Self::Response, DataAccessError> {
-        self._authorizer
+        let decision = self
+            ._authorizer
             .authorize(context, "data_access", "execute")
             .await?;
+        if decision != AuthorizationDecision::Allow {
+            return Err(DataAccessError::Authorization(AuthorizationError::Denied {
+                reason: "data access authorization denied".to_string(),
+            }));
+        }
 
         tracing::trace!(
             "pipeline: validate, cache_lookup, repository_lookup, algorithm, cache_population"

@@ -3,6 +3,9 @@
 use thiserror::Error;
 use uuid::Uuid;
 
+pub mod compliance;
+pub mod ux;
+
 /// Errors that can occur in security-sensitive operations.
 #[derive(Error, Debug)]
 pub enum SecurityError {

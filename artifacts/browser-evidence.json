@@ -1,0 +1,8 @@
+{
+  "schema_version": "browser-evidence-1",
+  "provider": "Rust-native WebDriverSession",
+  "endpoint": "http://127.0.0.1:9515",
+  "entries": [
+    {"id":"webdriver-smoke-journey","test_run_id":"browser-2026-11-30","measured_at":"2026-11-30","evidence_hash":"cargo-test-theligi-browser-webdriver-smoke","actions":["launch","open-data-page","type-text","click","screenshot","close"]}
+  ]
+}

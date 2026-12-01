@@ -1,7 +1,7 @@
 [package]
 name = "theligi-cli"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 license = "MIT"
 
 [[bin]]
@@ -14,3 +14,6 @@ tokio = { workspace = true }
 thiserror = { workspace = true }
 serde = { workspace = true }
 anyhow = { workspace = true }
+theligi-tui = { version = "0.1.0", path = "../tui" }
+theligi-certification = { version = "0.1.0", path = "../certification" }
+serde_json = { workspace = true }

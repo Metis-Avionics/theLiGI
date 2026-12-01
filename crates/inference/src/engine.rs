@@ -1,4 +1,4 @@
-//! GNN inference engine stub for theligi-inference.
+//! Fail-closed inference engine for theligi-inference.
 use crate::{
     AffinityScores, InferenceEngine, InferenceInput, InferenceResult, LinkPrediction,
     NodeEmbedding, PerformancePrediction, TopicRanking,
@@ -24,45 +24,45 @@ impl InferenceEngineImpl {
 #[async_trait::async_trait]
 impl InferenceEngine for InferenceEngineImpl {
     async fn node_embedding(&self, _input: &InferenceInput) -> InferenceResult<Vec<NodeEmbedding>> {
-        Ok(Vec::new())
+        Err(crate::InferenceError::ModelNotLoaded)
     }
 
     async fn link_prediction(
         &self,
         _input: &InferenceInput,
     ) -> InferenceResult<Vec<LinkPrediction>> {
-        Ok(Vec::new())
+        Err(crate::InferenceError::ModelNotLoaded)
     }
 
     async fn topic_ranking(&self, _input: &InferenceInput) -> InferenceResult<Vec<TopicRanking>> {
-        Ok(Vec::new())
+        Err(crate::InferenceError::ModelNotLoaded)
     }
 
     async fn audience_affinity(
         &self,
         _input: &InferenceInput,
     ) -> InferenceResult<Vec<AffinityScores>> {
-        Ok(Vec::new())
+        Err(crate::InferenceError::ModelNotLoaded)
     }
 
     async fn platform_affinity(
         &self,
         _input: &InferenceInput,
     ) -> InferenceResult<Vec<AffinityScores>> {
-        Ok(Vec::new())
+        Err(crate::InferenceError::ModelNotLoaded)
     }
 
     async fn content_affinity(
         &self,
         _input: &InferenceInput,
     ) -> InferenceResult<Vec<AffinityScores>> {
-        Ok(Vec::new())
+        Err(crate::InferenceError::ModelNotLoaded)
     }
 
     async fn performance_prediction(
         &self,
         _input: &InferenceInput,
     ) -> InferenceResult<Vec<PerformancePrediction>> {
-        Ok(Vec::new())
+        Err(crate::InferenceError::ModelNotLoaded)
     }
 }

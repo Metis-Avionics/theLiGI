@@ -1,0 +1,24 @@
+[package]
+name = "theligi-rig-agentic"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[features]
+default = []
+rig-runtime = ["dep:rig-core"]
+loom-tests = ["dep:loom"]
+
+[dependencies]
+async-trait = { workspace = true }
+rig-core = { workspace = true, optional = true, default-features = false }
+serde = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+loom = { workspace = true, optional = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lib]
+crate-type = ["rlib"]

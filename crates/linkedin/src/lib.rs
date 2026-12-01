@@ -25,11 +25,15 @@ impl Platform for LinkedInAdapter {
     }
 
     async fn resolve_identity(&self) -> PlatformResult<Identity> {
-        unimplemented!("LinkedIn identity resolution not yet implemented")
+        Err(PlatformError::NotFound(
+            "LinkedIn identity provider is not configured".into(),
+        ))
     }
 
     async fn publish(&self, _content: &Content) -> PlatformResult<Uuid> {
-        unimplemented!("LinkedIn publish not yet implemented")
+        Err(PlatformError::Publish(
+            "LinkedIn publisher is not configured".into(),
+        ))
     }
 
     async fn schedule(
@@ -37,25 +41,35 @@ impl Platform for LinkedInAdapter {
         _content: &Content,
         _when: chrono::DateTime<chrono::Utc>,
     ) -> PlatformResult<Uuid> {
-        unimplemented!("LinkedIn schedule not yet implemented")
+        Err(PlatformError::Schedule(
+            "LinkedIn scheduler is not configured".into(),
+        ))
     }
 
     async fn delete(&self, _content_id: Uuid) -> PlatformResult<()> {
-        unimplemented!("LinkedIn delete not yet implemented")
+        Err(PlatformError::Delete(
+            "LinkedIn deleter is not configured".into(),
+        ))
     }
 
     async fn fetch_content(&self, _content_id: Uuid) -> PlatformResult<String> {
-        unimplemented!("LinkedIn fetch_content not yet implemented")
+        Err(PlatformError::Fetch(
+            "LinkedIn content reader is not configured".into(),
+        ))
     }
 
     async fn fetch_interactions(&self, _content_id: Uuid) -> PlatformResult<Vec<String>> {
-        unimplemented!("LinkedIn fetch_interactions not yet implemented")
+        Err(PlatformError::Fetch(
+            "LinkedIn interaction reader is not configured".into(),
+        ))
     }
 
     async fn fetch_metrics(
         &self,
         _content_id: Uuid,
     ) -> PlatformResult<std::collections::HashMap<String, f64>> {
-        unimplemented!("LinkedIn fetch_metrics not yet implemented")
+        Err(PlatformError::Fetch(
+            "LinkedIn metrics reader is not configured".into(),
+        ))
     }
 }

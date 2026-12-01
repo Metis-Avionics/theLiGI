@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Restore theMQL and theDAF dependencies
+        shell: pwsh
+        run: |
+          if (-not (Test-Path ..\theMQL\Cargo.toml)) { git clone https://github.com/RAliane-REBORN/theMQL.git ..\theMQL }
+          if (-not (Test-Path ..\theDAF\Cargo.toml)) { git clone https://github.com/RAliane-REBORN/theDAF.git ..\theDAF }
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: 1.100.0
+          components: rustfmt, clippy
+      - name: Format
+        run: cargo fmt --all -- --check
+      - name: Check
+        run: cargo check --workspace
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Start ChromeDriver for browser tests
+        shell: pwsh
+        run: |
+          winget install --id Chromium.ChromeDriver --exact --silent --accept-package-agreements --accept-source-agreements
+          $driver = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages" -Filter chromedriver.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName
+          if (-not $driver) { throw 'ChromeDriver was not installed' }
+          Start-Process -FilePath $driver -ArgumentList '--port=9515' -WindowStyle Hidden
+          Start-Sleep -Seconds 2
+          Invoke-WebRequest http://127.0.0.1:9515/status -UseBasicParsing | Out-Null
+      - name: Tests
+        run: cargo test --workspace
+      - name: Verification matrix
+        run: cargo run -p theligi-xtask -- check
+      - name: Scope certification
+        run: cargo run -p theligi-xtask -- scope

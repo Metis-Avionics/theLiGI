@@ -1,7 +1,7 @@
 [package]
 name = "theligi-browser"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 license = "MIT"
 
 [lib]
@@ -11,4 +11,7 @@ crate-type = ["rlib"]
 tokio = { workspace = true }
 thiserror = { workspace = true }
 serde = { workspace = true }
+serde_json = { workspace = true }
 async-trait = { workspace = true }
+reqwest = { workspace = true }
+base64 = "0.22"

@@ -63,6 +63,8 @@ pub enum ViolationRule {
     SharedThesis,
     CausalConsistency,
     Lineage,
+    Evidence,
+    ArtifactMetadata,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord)]
@@ -137,6 +139,104 @@ pub trait SeriesValidator: Send + Sync {
 pub mod report;
 pub mod rules;
 
+/// Validate a materialized series before it can enter the publishing state.
+///
+/// A series identifier alone is intentionally insufficient: returning success
+/// without the graph would make the invariant checker a silent bypass.
+#[must_use]
+pub fn validate_materialized_series(
+    series: &theligi_content::ContentSeries,
+    artifacts: &[theligi_content::ContentArtifact],
+    claims: &[theligi_content::Claim],
+    evidence: &[theligi_content::Evidence],
+) -> ValidationResult {
+    let mut violations = Vec::new();
+    let post_count = series.post_ids.len();
+    if post_count != 6
+        || series
+            .post_ids
+            .iter()
+            .collect::<std::collections::HashSet<_>>()
+            .len()
+            != 6
+    {
+        violations.push(Violation {
+            rule: ViolationRule::PostCount,
+            message: format!("series must contain exactly 6 unique posts; found {post_count}"),
+            severity: Severity::Error,
+        });
+    }
+    if series.topic_ids.is_empty() {
+        violations.push(Violation {
+            rule: ViolationRule::SharedTopic,
+            message: "series has no locked topic".to_string(),
+            severity: Severity::Error,
+        });
+    }
+    if series.thesis.trim().is_empty() {
+        violations.push(Violation {
+            rule: ViolationRule::SharedThesis,
+            message: "series thesis is empty".to_string(),
+            severity: Severity::Error,
+        });
+    }
+
+    let artifact_ids: std::collections::HashSet<_> =
+        artifacts.iter().map(|artifact| artifact.id).collect();
+    let sequences: std::collections::HashSet<_> =
+        artifacts.iter().map(|artifact| artifact.sequence).collect();
+    if artifacts.len() != 6
+        || series.post_ids.iter().any(|id| !artifact_ids.contains(id))
+        || artifacts
+            .iter()
+            .any(|artifact| artifact.series_id != series.id)
+        || sequences != (0..6).collect::<std::collections::HashSet<_>>()
+    {
+        violations.push(Violation {
+            rule: ViolationRule::CausalConsistency,
+            message: "materialized posts must belong to the series and have sequences 0..5"
+                .to_string(),
+            severity: Severity::Error,
+        });
+    }
+
+    let claim_ids: std::collections::HashSet<_> = claims.iter().map(|claim| claim.id).collect();
+    if claims
+        .iter()
+        .any(|claim| !artifact_ids.contains(&claim.artifact_id))
+        || evidence.iter().any(|item| {
+            !claim_ids.contains(&item.claim_id)
+                || item.excerpt.trim().is_empty()
+                || item.source_url.is_none()
+        })
+        || evidence.is_empty()
+    {
+        violations.push(Violation {
+            rule: ViolationRule::Evidence,
+            message: "every evidence item needs a claim, source URL, and excerpt".to_string(),
+            severity: Severity::Error,
+        });
+    }
+
+    if artifacts.iter().any(|artifact| {
+        !artifact.properties.contains_key("schema_version")
+            || !artifact.properties.contains_key("content_hash")
+            || !artifact.properties.contains_key("lineage")
+    }) {
+        violations.push(Violation {
+            rule: ViolationRule::ArtifactMetadata,
+            message: "every artifact needs schema_version, content_hash, and lineage".to_string(),
+            severity: Severity::Error,
+        });
+    }
+
+    if violations.is_empty() {
+        ValidationResult::ok(series.id)
+    } else {
+        ValidationResult::failed(series.id, violations)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -166,5 +266,18 @@ mod tests {
         );
         assert!(!result.passed);
         assert_eq!(result.violations.len(), 1);
+    }
+
+    #[test]
+    fn materialized_series_rejects_missing_evidence_and_metadata() {
+        let series = theligi_content::ContentSeries::new("Test", "Thesis");
+        let result = validate_materialized_series(&series, &[], &[], &[]);
+        assert!(!result.passed);
+        assert!(
+            result
+                .violations
+                .iter()
+                .any(|violation| violation.rule == ViolationRule::Evidence)
+        );
     }
 }

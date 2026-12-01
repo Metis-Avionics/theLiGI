@@ -1,0 +1,77 @@
+# theLiGI operator/product terminal UI contract
+
+[spec]
+name = "theLiGI-tui"
+version = "0.1.0"
+authority = "theLiGI SPEC.toml and SUBSYSTEM.toml"
+
+[runtime]
+rust_native = true
+single_runtime = true
+in_process_mode = true
+websocket_mode = true
+direct_backend_access = false
+
+[dependencies]
+ratatui = "0.30.2"
+crossterm = "0.29"
+edition = "2024"
+msrv = "1.100"
+
+[commands]
+preview_required = true
+explicit_confirmation_required = true
+authorization_required = true
+validation_required = true
+human_approval_required_for_publish = true
+idempotency_required = true
+correlation_required = true
+causation_required = true
+
+[screens]
+home = true
+topic_discovery = true
+series_workspace = true
+validation_evidence = true
+approval_queue = true
+scheduler = true
+knowledge_cache = true
+telemetry_feedback = true
+event_log = true
+
+[beta]
+workflow = "discover_validate_draft_approve_schedule"
+live_publish_required = false
+feedback_adaptation_required = false
+interactive = true
+mouse_navigation = true
+draft_editing = true
+model_assistance = true
+
+[models]
+provider_selection = ["openai", "anthropic", "ollama"]
+openai_api_key_environment = "OPENAI_API_KEY"
+anthropic_api_key_environment = "ANTHROPIC_API_KEY"
+ollama_default_base_url = "http://127.0.0.1:11434"
+ollama_local_by_default = true
+secrets_never_rendered = true
+generated_text_remains_editable = true
+generated_text_requires_preview_before_save = true
+
+[transport]
+typed_application_port = true
+in_process_adapter = true
+websocket_adapter = true
+schema_versioned_messages = true
+bounded_messages = true
+reconnect_resynchronization = true
+
+[testing]
+test_backend_snapshots = true
+command_contract_tests = true
+authorization_negative_tests = true
+confirmation_negative_tests = true
+websocket_protocol_tests = true
+mouse_interaction_tests = true
+draft_editing_tests = true
+model_adapter_contract_tests = true

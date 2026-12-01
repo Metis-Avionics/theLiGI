@@ -1,7 +1,7 @@
 [package]
 name = "theligi-factory"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 license = "MIT"
 
 [dependencies]
@@ -10,11 +10,11 @@ thiserror = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 tokio = { workspace = true, features = ["sync"] }
 tracing = { workspace = true }
-theligi-repository = { path = "../repository" }
-theligi-cache = { path = "../cache" }
-theligi-algorithm = { path = "../algorithm" }
-theligi-authorization = { path = "../authorization" }
-theligi-data-access = { path = "../data_access" }
+theligi-repository = { version = "0.1.0", path = "../repository" }
+theligi-cache = { version = "0.1.0", path = "../cache" }
+theligi-algorithm = { version = "0.1.0", path = "../algorithm" }
+theligi-authorization = { version = "0.1.0", path = "../authorization" }
+theligi-data-access = { version = "0.1.0", path = "../data_access" }
 
 [lib]
 crate-type = ["rlib"]

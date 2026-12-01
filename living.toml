@@ -1,0 +1,610 @@
+# theLiGI living project state and evidence-led delivery plan
+
+[living]
+name = "theLiGI"
+version = "0.1.0"
+updated_at = "2026-11-30"
+status = "blocked_before_beta"
+purpose = "Evidence-backed project state, phase gates, and next-step planning."
+
+[authority]
+primary = "@specs/SPEC.toml"
+secondary = "@specs/SUBSYSTEM.toml"
+tui = "@specs/TUI.toml"
+implementation = "Rust workspace"
+unresolved_external_authorities = ["theDAF", "theMQL", "theSix"]
+
+[current_state]
+workspace = "Rust modular workspace"
+crate_count = 41
+edition = "2024"
+rust_version = "1.100"
+runtime = "single Rust runtime with Tokio"
+tui = "Ratatui/Crossterm shell with typed application-port boundary"
+certification = "theligi-certification beta gate exists and fails closed"
+agentic_overlay = "theligi-rig-agentic with optional rig-core adapter"
+verification_cli = "theligi-xtask category registry"
+compliance_engine = "theligi-security compliance control gate with remediation feedback"
+beta_workflow = "discover -> validate -> draft -> approve -> schedule"
+
+[verified_evidence]
+specification_first = true
+all_crate_manifests_edition_2024 = true
+tui_spec_present = true
+tui_test_backend_present = true
+typed_preview_confirmation_boundary = true
+validation_materialized_series_rule_present = true
+authorization_denial_checked_in_data_access = true
+knowledge_projection_metadata_validation_present = true
+partial_dual_store_projection_reported = true
+graph_typed_nodes_edges_present = true
+graph_bfs_dfs_shortest_path_present = true
+topic_rank_sort_present = true
+
+[known_gaps]
+workspace_check = "blocked by missing P:/theDAF and P:/theMQL path dependencies"
+the_daf_integration = "not available in workspace"
+the_mql_integration = "not available in workspace"
+the_six_alignment = "authoritative specifications not available in workspace"
+l6_cache_contract = "unresolved until theSix/theDAF alignment"
+oxigraph_runtime = "boundary exists; concrete Oxigraph client/query execution is not wired"
+helixdb_runtime = "boundary exists; concrete HelixDB client/retrieval is not wired"
+websocket_adapter = "protocol envelope exists; server/client transport adapter is not wired"
+in_process_application_port = "TUI currently uses an unconfigured fail-closed port"
+production_stubs = "platform adapters, inference, acquisition/topic paths, and provenance still contain stubs/no-op behavior"
+compliance_readiness = "control mapping and fail-closed evaluation exist; legal applicability and certification remain outstanding"
+cargo_lock = "requires regeneration after sibling dependencies and new TUI crates resolve"
+
+[evidence_sources]
+graph_types = "crates/graph/src/lib.rs"
+graph_traversal = "crates/graph/src/traversal.rs"
+inference_contract = "crates/inference/src/lib.rs"
+inference_implementation = "crates/inference/src/engine.rs"
+topic_discovery_implementation = "crates/topic/src/discover.rs"
+topic_gap_implementation = "crates/topic/src/gap.rs"
+validation_contract = "crates/validation/src/lib.rs"
+certification_gate = "crates/certification/src/lib.rs"
+tui_contract = "@specs/TUI.toml"
+
+[next_phase]
+id = "ast_graph_cluster_hyperedge_analysis"
+status = "planned"
+objective = "Convert Rust source and domain evidence into a typed, provenance-preserving graph suitable for deterministic structural analysis and later learned inference."
+non_goals = [
+    "Do not replace deterministic graph queries with an LLM.",
+    "Do not introduce Python, Node, subprocess workers, or hidden runtimes.",
+    "Do not publish or mutate external platform state from analysis.",
+    "Do not collapse Oxigraph and HelixDB into one implicit store."
+]
+
+[next_phase.ast_graph]
+method = "Rust-native AST extraction using a versioned parser boundary"
+preferred_parser = "syn-compatible Rust parser selected after theDAF/theSix dependency audit"
+input = "Rust workspace source, Cargo manifests, authoritative specs, and typed domain graph snapshots"
+output = "versioned AST graph artifact with source spans, crate/module ownership, and provenance"
+nodes = [
+    "workspace",
+    "crate",
+    "module",
+    "trait",
+    "struct",
+    "enum",
+    "function",
+    "implementation",
+    "dependency",
+    "spec_requirement",
+    "invariant",
+    "test",
+    "graph_entity"
+]
+edges = [
+    "contains",
+    "defines",
+    "implements",
+    "depends_on",
+    "calls",
+    "enforces",
+    "tests",
+    "violates",
+    "projects_to"
+]
+required_metadata = [
+    "schema_version",
+    "source_path",
+    "source_span",
+    "content_hash",
+    "parser_version",
+    "extraction_rule_version",
+    "correlation_id",
+    "lineage"
+]
+gates = [
+    "parse_failures_are_typed_and_never_silently_dropped",
+    "every_node_has_source_provenance",
+    "dependency_edges_match_cargo_metadata",
+    "forbidden_dependency_flows_are_detectable",
+    "spec_requirement_nodes_map_to_tests_or_explicit_blockers"
+]
+
+[next_phase.clustering]
+method = "deterministic structural clustering first; learned clustering only after reproducible features exist"
+inputs = ["AST graph", "domain graph", "dependency boundary graph", "test/invariant coverage graph"]
+features = [
+    "crate/module ownership",
+    "trait/interface signatures",
+    "dependency neighborhoods",
+    "call and implementation relationships",
+    "invariant coverage",
+    "knowledge-store projection role"
+]
+outputs = [
+    "architecture clusters",
+    "boundary-risk clusters",
+    "invariant-coverage gaps",
+    "candidate subsystem couplings",
+    "reproducible cluster assignments"
+]
+constraints = [
+    "cluster IDs and assignments are versioned",
+    "feature schema and dataset versions are recorded",
+    "clusters are recommendations, not authorization decisions",
+    "no automatic refactor or publish action follows clustering"
+]
+
+[next_phase.hyperedge_analysis]
+method = "explicit incidence-based hypergraph representation"
+purpose = "Represent relationships involving multiple crates, requirements, stores, artifacts, tests, and policies without lossy pairwise expansion."
+hyperedges = [
+    "requirement_to_implementations_and_tests",
+    "invariant_to_enforcing_code_and_negative_tests",
+    "projection_to_source_fact_and_target_stores",
+    "content_series_to_posts_claims_evidence_and_lineage",
+    "command_to_authorization_validation_generation_and_cache_effects"
+]
+required_checks = [
+    "uncovered_requirement_hyperedges",
+    "invariant_hyperedges_missing_negative_tests",
+    "cross_store_projection_hyperedges_without_version_or_provenance",
+    "commands whose safety gates are incomplete",
+    "hyperedge cardinality and consistency violations"
+]
+output = "versioned evidence report consumed by certification and TUI diagnostics"
+
+[phase_plan]
+
+[phase_plan.phase_0]
+id = "authority_alignment"
+status = "blocked"
+depends_on = []
+deliverables = ["theDAF/theMQL/theSix sources", "resolved L0-L6 contract", "updated authoritative specs"]
+gate = "all external path dependencies resolve and authority conflicts are recorded or resolved"
+
+[phase_plan.phase_1]
+id = "workspace_recovery_and_beta_contracts"
+status = "blocked"
+depends_on = ["authority_alignment"]
+deliverables = ["cargo lock regeneration", "working workspace check", "typed application ports", "concrete knowledge-store adapters"]
+gate = "cargo check, tests, and dependency boundary checks run against the real parent crates"
+
+[phase_plan.phase_2]
+id = "ast_graph_extraction"
+status = "planned"
+depends_on = ["workspace_recovery_and_beta_contracts"]
+deliverables = ["AST graph schema", "Rust extractor", "provenance records", "spec-to-test coverage edges"]
+gate = "reproducible AST graph artifact and zero silent parse or dependency omissions"
+
+[phase_plan.phase_3]
+id = "structural_clustering"
+status = "planned"
+depends_on = ["ast_graph_extraction"]
+deliverables = ["deterministic feature schema", "architecture and risk clusters", "cluster evidence report"]
+gate = "same input graph and feature version produce identical assignments"
+
+[phase_plan.phase_4]
+id = "hyperedge_analysis"
+status = "planned"
+depends_on = ["ast_graph_extraction", "structural_clustering"]
+deliverables = ["hypergraph incidence model", "requirement/invariant coverage analysis", "cross-store projection analysis"]
+gate = "all beta-critical requirements have covered, test-linked hyperedges or explicit blockers"
+
+[phase_plan.phase_5]
+id = "certification_and_tui_diagnostics"
+status = "planned"
+depends_on = ["hyperedge_analysis"]
+deliverables = ["certification evidence bundle", "TUI AST/cluster/hyperedge screens", "beta readiness report"]
+gate = "certification passes without unresolved blocking checks or reachable production stubs"
+
+[certification]
+required_statuses = ["blocked", "failed", "passed"]
+beta_must_fail_closed = true
+required_commands = [
+    "cargo fmt --check",
+    "cargo check --workspace",
+    "cargo test --workspace",
+    "cargo clippy --workspace --all-targets -- -D warnings"
+]
+required_evidence = [
+    "authority alignment report",
+    "AST graph hash and parser version",
+    "cluster feature/dataset/model versions",
+    "hyperedge coverage report",
+    "invariant negative-test results",
+    "Oxigraph/HelixDB projection reconciliation report",
+    "TUI command authorization and confirmation tests"
+]
+
+[session_logs]
+format = "append-only structured session entries"
+retention = "preserve all implementation, verification, blocker, and handover records"
+required_fields = ["session_id", "date", "agent", "objective", "actions", "evidence", "decisions", "blockers", "next_action"]
+
+[[session_logs.entries]]
+session_id = "2026-11-30-audit"
+date = "2026-11-30"
+agent = "Codex"
+objective = "Audit theLiGI against SPEC.toml, SUBSYSTEM.toml, and the stated theDAF/theSix integration goals."
+actions = [
+    "Read authoritative specifications and subsystem boundaries.",
+    "Inspected repository, cache, validation, knowledge, graph, inference, topic, CLI, desktop, and server crates.",
+    "Checked workspace dependency paths and current git history."
+]
+evidence = [
+    "P:/theDAF is absent.",
+    "P:/theMQL is absent.",
+    "No theSix checkout or specification was found.",
+    "Knowledge backends, validation rules, inference, topic discovery, and platform adapters contain stubs or no-op paths.",
+    "Existing cache specification defines L0-L5; L6 remains unresolved."
+]
+decisions = [
+    "Do not invent theSix/theDAF APIs or L6 semantics.",
+    "Use fail-closed behavior where a graph, authorization context, evidence chain, or external contract is unavailable."
+]
+blockers = ["missing_parent_repositories", "unresolved_external_authority", "workspace_cannot_load"]
+next_action = "Restore the parent repositories and reconcile authoritative L0-L6 contracts."
+
+[[session_logs.entries]]
+session_id = "2026-11-30-enforcement"
+date = "2026-11-30"
+agent = "Codex"
+objective = "Begin mechanical enforcement and establish the beta TUI/certification surface."
+actions = [
+    "Added materialized content-series validation and fail-closed identifier-only validation paths.",
+    "Checked authorization decisions instead of ignoring Deny results.",
+    "Added explicit knowledge-store roles, projection metadata validation, and partial-projection errors.",
+    "Migrated all crate manifests to Rust 2024 and added rust-toolchain.toml for Rust 1.100.",
+    "Added @specs/TUI.toml, theligi-tui, and theligi-certification crates.",
+    "Added CLI tui and certify commands."
+]
+evidence = [
+    "All crate manifests declare edition 2024.",
+    "TUI has typed application-port, preview/confirmation, protocol-envelope, and TestBackend surfaces.",
+    "Certification checks specs, sibling repositories, L6 presence, editions, and production stub markers.",
+    "rustfmt and git diff --check pass for changed Rust files."
+]
+decisions = [
+    "The TUI is transport-neutral and fail-closed until an application port is configured.",
+    "Ratatui/Crossterm versions follow the upgraded Rust toolchain rather than retaining the old MSRV."
+]
+blockers = ["cargo_check_blocked_by_missing_the_daf", "cargo_lock_requires_dependency_resolution", "production_stubs_remain"]
+next_action = "Add the AST graph extraction contract and reconcile it with restored parent specifications."
+
+[handover]
+status = "ready_for_next_agent"
+from_agent = "Codex"
+to_agent = "next implementation agent"
+handover_date = "2026-11-30"
+working_tree_contains_uncommitted_changes = true
+authoritative_read_order = ["AGENTS.md", "@specs/SPEC.toml", "@specs/SUBSYSTEM.toml", "@specs/TUI.toml", "living.toml"]
+do_not_do = [
+    "Do not change L6 semantics before theSix/theDAF authority is available.",
+    "Do not claim beta readiness while cargo check cannot load parent crates.",
+    "Do not replace deterministic SPARQL or graph analysis with an LLM.",
+    "Do not introduce Python, Node, subprocess workers, or hidden runtimes.",
+    "Do not wire TUI actions directly to repositories, caches, Oxigraph, HelixDB, or platform adapters."
+]
+resume_sequence = [
+    "Restore or mount P:/theDAF and P:/theMQL.",
+    "Obtain and reconcile theSix specifications and upgraded APIs.",
+    "Regenerate Cargo.lock and run cargo check --workspace.",
+    "Replace knowledge boundary adapters with real Oxigraph/HelixDB integrations.",
+    "Implement AST graph extraction and provenance artifacts.",
+    "Implement deterministic clustering and incidence-based hyperedge analysis.",
+    "Connect the application port to the TUI and WebSocket server.",
+    "Run certification and record the result in a new session log."
+]
+handover_artifacts = [
+    "living.toml",
+    "@specs/TUI.toml",
+    "crates/tui",
+    "crates/certification",
+    "rust-toolchain.toml"
+]
+
+[changelog]
+format = "append-only semantic implementation entries"
+current_version = "0.1.0-experimental"
+
+[[changelog.entries]]
+date = "2026-11-30"
+category = "architecture"
+summary = "Established evidence-led living project state and AST/cluster/hyperedge phase plan."
+impact = "Creates explicit phase gates and prevents analysis work from bypassing authority, provenance, or runtime boundaries."
+
+[[changelog.entries]]
+date = "2026-11-30"
+category = "tui"
+summary = "Added Ratatui/Crossterm TUI contract, typed application port, preview-confirmation workflow, and protocol envelopes."
+impact = "Provides a fail-closed operator/product shell without direct backend access."
+
+[[changelog.entries]]
+date = "2026-11-30"
+category = "certification"
+summary = "Added beta certification checks for external contracts, L6 authority, Rust 2024 manifests, and reachable stubs."
+impact = "Certification remains blocked rather than producing a false beta-ready result."
+
+[[changelog.entries]]
+date = "2026-11-30"
+category = "toolchain"
+summary = "Migrated workspace manifests to Rust edition 2024 and pinned Rust 1.100 tooling."
+impact = "All crates now share the same language edition and toolchain policy."
+
+[agent_sync]
+protocol_version = "1.0.0"
+sync_status = "blocked_waiting_for_external_authority"
+last_sync = "2026-11-30"
+current_phase = "authority_alignment"
+current_owner = "next implementation agent"
+source_of_truth = "living.toml plus authoritative specs"
+required_update_order = [
+    "append session log",
+    "update current_state or known_gaps",
+    "update phase status and gate evidence",
+    "append changelog entry",
+    "update handover if ownership changes",
+    "update last_sync and sync_status"
+]
+sync_invariants = [
+    "session logs are append-only",
+    "handover names blockers and exact resume order",
+    "changelog entries describe observable changes only",
+    "agent sync never overrides authoritative specs",
+    "blocked status requires evidence",
+    "certification status is copied from the machine-readable gate"
+]
+next_sync_trigger = "parent repositories and theSix/theDAF specifications become available"
+
+[rig_agentic]
+crate = "theligi-rig-agentic"
+role = "policy-bounded agent proposal and falsifiable-hypothesis overlay"
+provider_boundary = "optional rig-core adapter behind rig-runtime feature"
+recommendation_only = true
+automatic_publish = false
+direct_repository_access = false
+direct_cache_access = false
+direct_knowledge_backend_access = false
+required_provenance = ["model_version", "dataset_version", "feature_schema_version", "trace", "evidence_ids"]
+required_hypothesis_fields = ["statement", "predictions", "falsifiers", "evidence_ids", "outcome"]
+closed_loop = ["observe", "map", "measure", "propose", "authorize", "confirm", "execute", "audit", "falsify", "remediate", "adapt"]
+
+[compliance]
+status = "control_framework_implemented_not_legal_certification"
+policy_owner = "theligi-security::compliance"
+fail_closed = true
+human_legal_review_required = true
+closed_loop = ["govern", "map", "measure", "manage", "audit", "remediate", "retest"]
+frameworks = [
+    "EU AI Act Regulation (EU) 2024/1689",
+    "NIST AI RMF 1.0",
+    "ISO/IEC 42001:2023",
+    "ISO/IEC 27001:2022",
+    "NIST SP 800-53 control families and tailoring",
+    "GDPR Regulation (EU) 2016/679"
+]
+
+[compliance.emea]
+baseline = [
+    "EU AI Act",
+    "GDPR",
+    "UK GDPR and Data Protection Act 2018 applicability review",
+    "Swiss FADP applicability review",
+    "jurisdiction-specific EMEA register before deployment"
+]
+
+[compliance.north_america]
+baseline = [
+    "NIST AI RMF",
+    "ISO/IEC 42001",
+    "ISO/IEC 27001",
+    "US federal, state, sectoral, and biometric/privacy applicability review",
+    "Canada PIPEDA and Quebec Law 25 applicability review",
+    "Mexico LFPDPPP applicability review",
+    "US sectoral AI/privacy and CCPA/CPRA applicability review",
+    "jurisdiction-specific North America register before deployment"
+]
+
+[compliance.controls]
+eu_ai_act = [
+    "risk classification",
+    "prohibited-practice denial",
+    "risk management",
+    "data governance",
+    "logging and traceability",
+    "technical documentation",
+    "transparency",
+    "human oversight",
+    "accuracy robustness cybersecurity",
+    "post-market monitoring and incident response"
+]
+nist_ai_rmf = ["govern", "map", "measure", "manage"]
+iso_42001 = ["AIMS policy", "AI lifecycle risk and impact", "data and model governance", "monitoring", "continual improvement"]
+iso_27001 = ["ISMS risk treatment", "access control", "confidentiality integrity availability", "incident management", "business continuity", "audit evidence"]
+nist_800_53 = ["control selection and tailoring", "AC access control", "AU audit and accountability", "IA identification and authentication", "RA risk assessment", "SC system and communications protection", "SI system and information integrity", "PT privacy", "IR incident response", "CM configuration management", "SA system and services acquisition"]
+regional_register = ["EU AI Act", "GDPR", "UK GDPR and Data Protection Act", "Swiss FADP", "US federal/state privacy", "US FTC Act", "US sectoral AI/privacy", "CCPA/CPRA", "Canada PIPEDA", "Quebec Law 25", "Mexico LFPDPPP"]
+gdpr = ["lawful basis", "purpose limitation", "data minimisation", "accuracy", "storage limitation", "integrity and confidentiality", "data-subject rights", "DPIA", "breach response", "transfers and processors"]
+
+[testing_requirements]
+xtask_owner = "theligi-xtask"
+required_categories = [
+    "unit",
+    "negative_case",
+    "property_proptest",
+    "loom_concurrency",
+    "stress",
+    "integration",
+    "end_to_end",
+    "falsifiability",
+    "compliance_control",
+    "security_privacy",
+    "regression"
+]
+required_commands = [
+    "cargo test --workspace",
+    "cargo test -p theligi-rig-agentic --features loom-tests",
+    "cargo run -p theligi-xtask -- check",
+    "cargo fmt --check",
+    "cargo clippy --workspace --all-targets -- -D warnings"
+]
+falsifiability_gate = "every hypothesis must declare predictions, falsifiers, evidence, and an observed outcome"
+compliance_gate = "every regulated or sensitive action must have control evidence, decision trace, remediation, and retest result"
+interactive_tui = true
+mouse_navigation = true
+draft_editing = true
+model_provider_contracts = ["openai", "anthropic", "ollama"]
+model_secrets_from_environment_only = true
+model_generation_never_bypasses_preview = true
+ast_scope_suite = "crates/xtask/src/ast.rs (not yet present; release blocker)"
+browser_scope_suite = "Playwright requested but blocked by single-Rust-runtime authority; approved Rust-native browser suite required"
+
+[release_scope]
+assessment = "mechanical certification report"
+metric = "passed_checks / total_checks"
+ux_policy_engine = "implemented with fail-closed measurable evidence"
+ast_test_suite = "blocked_missing_runner"
+playwright_test_suite = "blocked_architecture_conflict_and_missing_config"
+current_release_state = "not_beta_ready"
+next_release_actions = [
+    "restore theDAF and theMQL parent repositories",
+    "implement reproducible Rust-native AST extraction and scope graph checks",
+    "choose an approved Rust-native browser test runner or formally revise the single-runtime rule",
+    "wire ApplicationPort to the runtime and content repository",
+    "run cargo test, clippy, xtask, AST, browser, and certification gates"
+]
+
+[ux.invariants]
+laws = [
+    "Hick's law", "Fitts's law", "Jakob's law", "law of proximity", "Miller's law",
+    "Doherty threshold", "Von Restorff effect", "minimize target distance",
+    "serial position effect", "peak-end rule", "Zeigarnik effect", "law of Prägnanz",
+    "law of similarity", "uniform connectedness", "Tesler's law", "Postel's law",
+    "Parkinson's law", "Occam's razor", "Pareto principle"
+]
+evidence_required = true
+fail_closed = true
+
+[compliance.legal_boundary]
+implementation_claim = "operational control enforcement and evidence collection only"
+not_claimed = ["legal advice", "conformity assessment", "ISO certification", "GDPR certification", "regulatory approval"]
+required_before_market_entry = "qualified counsel and competent conformity/security/privacy assessment for each target jurisdiction and use case"
+
+[compliance.sources]
+eu_ai_act = "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
+gdpr = "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng"
+nist_ai_rmf = "https://www.nist.gov/itl/ai-risk-management-framework"
+iso_42001 = "https://www.iso.org/standard/42001"
+iso_27001 = "https://www.iso.org/standard/27001"
+nist_800_53 = "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+
+[[session_logs.entries]]
+session_id = "2026-11-30-agentic-compliance"
+date = "2026-11-30"
+agent = "Codex"
+objective = "Add the RIG agentic overlay, falsifiability/test matrix, and closed-loop EMEA/North America compliance controls."
+actions = [
+    "Added theligi-rig-agentic with optional rig-core integration and recommendation-only proposals.",
+    "Added falsifiable hypotheses requiring predictions, falsifiers, evidence, and outcomes.",
+    "Added inline property, negative-case, stress, and optional Loom tests.",
+    "Added theligi-xtask verification-plan registry for unit, negative, property, Loom, stress, integration, end-to-end, falsifiability, compliance, security/privacy, and regression categories.",
+    "Added theligi-security compliance controls for EU AI Act, NIST AI RMF, ISO/IEC 42001, ISO/IEC 27001, GDPR, and NIST SP 800-53.",
+    "Added jurisdiction-register requirements for EMEA and North America."
+]
+evidence = [
+    "RIG integration is feature-gated and does not expose providers to core policy logic.",
+    "Agent proposals require model, dataset, feature-schema, trace, and evidence provenance.",
+    "Compliance evaluation denies missing controls and emits remediation feedback.",
+    "NIST SP 800-53 families are selected conditionally based on privacy, natural-person impact, risk, and external effects."
+]
+decisions = [
+    "Framework controls are operational enforcement and evidence mapping, not a legal-certification claim.",
+    "Legal applicability remains jurisdiction- and use-case-specific and must be reviewed before market entry.",
+    "Every compliance denial feeds the closed-loop remediation and retest path."
+]
+blockers = ["workspace_parent_dependencies_missing", "cargo_lock_not_regenerated", "jurisdiction_register_requires_counsel_input"]
+next_action = "Restore parent repositories, resolve Cargo dependencies, then run the full xtask matrix and compliance-control tests."
+
+[[session_logs.entries]]
+session_id = "2026-11-30-interactive-tui-models"
+date = "2026-11-30"
+agent = "Codex"
+objective = "Make the Ratatui surface interactive for mouse navigation, draft editing, and provider-backed model assistance."
+actions = [
+    "Added mouse-selectable screens and keyboard draft editing.",
+    "Added OpenAI, Anthropic, and local Ollama native Rust HTTP adapters with environment-only secrets.",
+    "Added provider hotkeys and explicit Ctrl+G generation into the editable draft buffer.",
+    "Added Ctrl+S SaveDraft preview routing so generation and editing cannot bypass application authorization or confirmation."
+]
+evidence = [
+    "TUI model provider contract is documented in @specs/TUI.toml.",
+    "Transport-independent mouse and keyboard editing test added.",
+    "rustfmt check and git diff check pass."
+]
+blockers = ["application_port_wiring_required", "workspace_parent_dependencies_missing"]
+next_action = "Wire the production ApplicationPort to the runtime/content repository, then execute the full workspace test matrix."
+
+[[changelog.entries]]
+date = "2026-11-30"
+category = "agentic"
+summary = "Added policy-bounded RIG agentic overlay with provenance and falsifiable hypotheses."
+impact = "Agent capabilities remain recommendation-only and cannot bypass validation, authorization, or platform boundaries."
+
+[[changelog.entries]]
+date = "2026-11-30"
+category = "compliance"
+summary = "Added closed-loop compliance controls for EU AI Act, NIST AI RMF, ISO/IEC 42001, ISO/IEC 27001, GDPR, and NIST SP 800-53."
+impact = "Missing control evidence denies execution and emits remediation feedback; legal certification is not asserted."
+
+[[changelog.entries]]
+date = "2026-11-30"
+category = "tui"
+summary = "Added interactive Ratatui editing, mouse navigation, and provider-neutral OpenAI/Anthropic/Ollama model adapters."
+impact = "Draft generation remains editable and all persistence still requires preview, authorization, validation, and confirmation."
+
+[[session_logs.entries]]
+session_id = "2026-11-30-ux-release-scope"
+date = "2026-11-30"
+agent = "Codex"
+objective = "Mechanically enforce UX laws and quantify AST/browser release scope."
+actions = [
+    "Added 19 measurable UX invariants under the security UX policy engine.",
+    "Added ProductDesign controls to closed-loop compliance decisions.",
+    "Added release readiness percentage reporting to certification.",
+    "Added explicit AST scope and browser scope gates.",
+    "Attempted package tests; Cargo is blocked by missing P:/theDAF and P:/theMQL parent repositories."
+]
+evidence = [
+    "rustfmt check passed for changed Rust files.",
+    "git diff --check passed.",
+    "UX evidence omissions fail closed in an inline negative test."
+]
+blockers = [
+    "workspace_parent_dependencies_missing",
+    "ast_scope_runner_missing",
+    "playwright_requested_but_conflicts_with_single_rust_runtime_authority",
+    "production_application_port_wiring_required"
+]
+next_action = "Restore parent repositories and select an architecture-compliant browser test strategy before claiming beta readiness."
+
+[[changelog.entries]]
+date = "2026-11-30"
+category = "ux_release_scope"
+summary = "Added fail-closed UX-law evidence gates and explicit AST/browser scope blockers to certification."
+impact = "Release readiness cannot pass until measurable UX evidence, AST coverage, browser coverage, and parent workspace dependencies are available."

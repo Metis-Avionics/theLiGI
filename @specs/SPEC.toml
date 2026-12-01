@@ -193,6 +193,8 @@ observability = "theligi-observability"
 server = "theligi-server"
 cli = "theligi-cli"
 desktop = "theligi-desktop"
+agentic = "theligi-rig-agentic"
+xtask = "theligi-xtask"
 
 # ============================================================
 # Core semantic model
@@ -598,6 +600,20 @@ trace = true
 recommendation_only = true
 automatic_publish = false
 
+[agentic]
+owner = "theligi-rig-agentic"
+provider_optional = true
+recommendation_only = true
+falsifiability_required = true
+provenance_required = true
+automatic_publish = false
+
+[agentic.hypothesis]
+predictions_required = true
+falsifiers_required = true
+evidence_required = true
+outcome_required = true
+
 # ============================================================
 # Evidence Sufficiency Model
 # ============================================================
@@ -803,6 +819,41 @@ least_privilege = true
 credential_isolation = true
 audit_logging = true
 authorization_required = true
+compliance_control_engine = true
+closed_loop_compliance = true
+
+[security.compliance]
+eu_ai_act = true
+nist_ai_rmf = true
+iso_42001 = true
+iso_27001 = true
+gdpr = true
+nist_800_53 = true
+regional_applicability_register = true
+legal_review_required = true
+ux_policy_engine = true
+ux_invariants_fail_closed = true
+ux_laws = [
+    "hicks",
+    "fitts",
+    "jakob",
+    "proximity",
+    "miller",
+    "doherty",
+    "von_restorff",
+    "minimize_target_distance",
+    "serial_position",
+    "peak_end",
+    "zeigarnik",
+    "pragnanz",
+    "similarity",
+    "uniform_connectedness",
+    "tesler",
+    "postel",
+    "parkinson",
+    "occam",
+    "pareto"
+]
 
 [security.forbidden]
 credential_in_graph = true
@@ -843,6 +894,11 @@ integration_tests = true
 contract_tests = true
 property_tests = true
 end_to_end_tests = true
+negative_case_tests = true
+stress_tests = true
+loom_tests = true
+falsifiability_tests = true
+compliance_control_tests = true
 
 [development.rules]
 inspect_before_edit = true
