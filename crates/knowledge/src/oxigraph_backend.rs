@@ -1,4 +1,9 @@
-//! `Oxigraph` boundary. The concrete `Oxigraph` client is supplied at composition time.
+//! Legacy `Oxigraph` boundary. The concrete `Oxigraph` client is supplied at composition time.
+//!
+//! Superseded by [`crate::oxigraph_real::SemanticGraphBackend`] — the real
+//! RDF/SPARQL authority with the theSix ladder. This type remains exported for
+//! existing composition sites until they move over; it is the in-memory `DashMap`
+//! stand-in only (`StoreRole::SemanticGraph`, fail-closed `query`).
 use crate::{KnowledgeError, KnowledgeId, KnowledgeStore, ProjectedFact, Result, StoreRole};
 use dashmap::DashMap;
 use std::sync::Arc;

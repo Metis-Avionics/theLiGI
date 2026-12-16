@@ -133,3 +133,4 @@ pub trait SparqlExecutor: Send + Sync {
 }
 
 pub mod executor;
+pub mod oxigraph_executor;

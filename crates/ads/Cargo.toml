@@ -1,0 +1,28 @@
+[package]
+name = "theligi-ads"
+version = "0.1.1"
+edition = "2024"
+license = "MIT"
+description = "Live ad-library acquisition adapter (LinkedIn Ad Library, Meta Ad Library, Google Ads Transparency) over the browser stack."
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+blake3 = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+daf-resilience = { workspace = true }
+theligi-browser = { workspace = true }
+theligi-document = { workspace = true }
+theligi-message = { version = "0.1.1", path = "../message" }
+theligi-core = { version = "0.1.1", path = "../core" }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lib]
+crate-type = ["rlib"]

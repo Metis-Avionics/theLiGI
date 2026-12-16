@@ -1,0 +1,28 @@
+[package]
+name = "theligi-tabular"
+version = "0.1.1"
+edition = "2024"
+license = "MIT"
+description = "Rust-native tabular ingestion: LinkedIn analytics CSV/XLSX exports into typed messages with full provenance."
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+blake3 = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+calamine = "0.40.0"
+csv = "1.4.0"
+theligi-message = { version = "0.1.1", path = "../message" }
+theligi-core = { version = "0.1.1", path = "../core" }
+
+[lib]
+crate-type = ["rlib"]
+
+[dev-dependencies]
+proptest.workspace = true
+# Test-only XLSX construction (already in the build graph via calamine's
+# locked `zip` dependency; kept hermetic/offline by reusing that resolution).
+zip = { version = "9.1", default-features = false, features = ["deflate"] }
