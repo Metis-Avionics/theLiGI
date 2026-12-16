@@ -56,112 +56,79 @@ pub fn normalize_metric_name(platform: Platform, raw_name: &str) -> Option<Canon
 
 /// Get the platform-specific normalization rules.
 pub fn platform_rules(platform: Platform) -> Vec<PlatformMetricRule> {
+    // One authority: the shared completion of the canonical metric list.
+    // The original table omitted the impressions/clicks/conversions rows
+    // entirely, which `normalize_metric_name` surfaced as silent `None`s
+    // (flagged in the store-swap review; fixed to match
+    // `@specs/SPEC.toml [telemetry.normalization]`).
     match platform {
-        Platform::LinkedIn => vec![
-            PlatformMetricRule {
-                platform: Platform::LinkedIn,
-                raw_name: "reactions".into(),
-                canonical: CanonicalMetric::EngagementRate,
-            },
-            PlatformMetricRule {
-                platform: Platform::LinkedIn,
-                raw_name: "comments".into(),
-                canonical: CanonicalMetric::Comments,
-            },
-            PlatformMetricRule {
-                platform: Platform::LinkedIn,
-                raw_name: "shares".into(),
-                canonical: CanonicalMetric::Shares,
-            },
-            PlatformMetricRule {
-                platform: Platform::LinkedIn,
-                raw_name: "saves".into(),
-                canonical: CanonicalMetric::Saves,
-            },
-        ],
-        Platform::X => vec![
-            PlatformMetricRule {
-                platform: Platform::X,
-                raw_name: "likes".into(),
-                canonical: CanonicalMetric::EngagementRate,
-            },
-            PlatformMetricRule {
-                platform: Platform::X,
-                raw_name: "retweets".into(),
-                canonical: CanonicalMetric::Shares,
-            },
-            PlatformMetricRule {
-                platform: Platform::X,
-                raw_name: "replies".into(),
-                canonical: CanonicalMetric::Comments,
-            },
-            PlatformMetricRule {
-                platform: Platform::X,
-                raw_name: "bookmarks".into(),
-                canonical: CanonicalMetric::Saves,
-            },
-        ],
-        Platform::Instagram => vec![
-            PlatformMetricRule {
-                platform: Platform::Instagram,
-                raw_name: "likes".into(),
-                canonical: CanonicalMetric::EngagementRate,
-            },
-            PlatformMetricRule {
-                platform: Platform::Instagram,
-                raw_name: "comments".into(),
-                canonical: CanonicalMetric::Comments,
-            },
-            PlatformMetricRule {
-                platform: Platform::Instagram,
-                raw_name: "shares".into(),
-                canonical: CanonicalMetric::Shares,
-            },
-            PlatformMetricRule {
-                platform: Platform::Instagram,
-                raw_name: "saves".into(),
-                canonical: CanonicalMetric::Saves,
-            },
-        ],
-    }
-}
-
-/// A fully normalized telemetry observation ready for persistence.
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct NormalizedObservation {
-    pub id: uuid::Uuid,
-    pub schema_version: u32,
-    pub platform: Platform,
-    pub account_id: String,
-    pub content_id: Option<String>,
-    pub metrics: Vec<NormalizedMetric>,
-    pub timestamp_ms: i64,
-    pub lineage: Option<String>,
-}
-
-impl NormalizedObservation {
-    pub fn new(
-        platform: Platform,
-        account_id: impl Into<String>,
-        metrics: Vec<NormalizedMetric>,
-        timestamp_ms: i64,
-    ) -> Self {
-        Self {
-            id: uuid::Uuid::new_v4(),
-            schema_version: 1,
+        Platform::LinkedIn => base_rules(
             platform,
-            account_id: account_id.into(),
-            content_id: None,
-            metrics,
-            timestamp_ms,
-            lineage: None,
-        }
+            &[
+                ("reactions", CanonicalMetric::EngagementRate),
+                ("comments", CanonicalMetric::Comments),
+                ("shares", CanonicalMetric::Shares),
+                ("saves", CanonicalMetric::Saves),
+                ("impressions", CanonicalMetric::Impressions),
+                ("clicks", CanonicalMetric::Clicks),
+                ("conversions", CanonicalMetric::Conversions),
+                ("profile_views", CanonicalMetric::ProfileViews),
+            ],
+        ),
+        Platform::X => base_rules(
+            platform,
+            &[
+                ("likes", CanonicalMetric::EngagementRate),
+                ("retweets", CanonicalMetric::Shares),
+                ("replies", CanonicalMetric::Comments),
+                ("bookmarks", CanonicalMetric::Saves),
+                ("impressions", CanonicalMetric::Impressions),
+                ("clicks", CanonicalMetric::Clicks),
+                ("conversions", CanonicalMetric::Conversions),
+                ("profile_views", CanonicalMetric::ProfileViews),
+            ],
+        ),
+        Platform::Instagram => base_rules(
+            platform,
+            &[
+                ("likes", CanonicalMetric::EngagementRate),
+                ("comments", CanonicalMetric::Comments),
+                ("shares", CanonicalMetric::Shares),
+                ("saves", CanonicalMetric::Saves),
+                ("impressions", CanonicalMetric::Impressions),
+                ("clicks", CanonicalMetric::Clicks),
+                ("conversions", CanonicalMetric::Conversions),
+                ("profile_views", CanonicalMetric::ProfileViews),
+            ],
+        ),
     }
+}
+
+/// Build the rule table for one platform.
+fn base_rules(platform: Platform, pairs: &[(&str, CanonicalMetric)]) -> Vec<PlatformMetricRule> {
+    pairs
+        .iter()
+        .map(|(raw_name, canonical)| PlatformMetricRule {
+            platform,
+            raw_name: (*raw_name).into(),
+            canonical: *canonical,
+        })
+        .collect()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn normalize_unknown_metric() {
+        assert_eq!(normalize_metric_name(Platform::X, "unknown_metric"), None);
+    }
+
+    // The `reactions`/`likes` → `EngagementRate` conflation is a known
+    // upstream defect (flagged in the store-swap review): it stays in the
+    // table for schema fidelity, and the feedback loop filters
+    // `EngagementRate` out instead of silently recording it.
 
     #[test]
     fn normalize_linkedin_reactions() {
@@ -180,15 +147,48 @@ mod tests {
     }
 
     #[test]
-    fn normalize_instagram_saves() {
+    fn normalize_platform_native_names() {
+        assert_eq!(
+            normalize_metric_name(Platform::LinkedIn, "comments"),
+            Some(CanonicalMetric::Comments)
+        );
         assert_eq!(
             normalize_metric_name(Platform::Instagram, "saves"),
             Some(CanonicalMetric::Saves)
         );
+        assert_eq!(
+            normalize_metric_name(Platform::X, "bookmarks"),
+            Some(CanonicalMetric::Saves)
+        );
     }
 
+    // `engagements` never resolves to a canonical metric: the export
+    // column is a raw count, and the conflation must not silently map it
+    // to `EngagementRate`. It rides as a projection fact in the loop.
     #[test]
-    fn normalize_unknown_metric() {
-        assert_eq!(normalize_metric_name(Platform::X, "unknown_metric"), None);
+    fn normalize_engagements_is_not_silently_mapped() {
+        assert_eq!(
+            normalize_metric_name(Platform::LinkedIn, "engagements"),
+            None
+        );
+        assert_eq!(normalize_metric_name(Platform::X, "engagements"), None);
+        assert_eq!(
+            normalize_metric_name(Platform::Instagram, "engagements"),
+            None
+        );
+    }
+
+    // Store-swap review gate: the impressions row was omitted entirely in
+    // the original table and surfaced as silent `None`s — it must resolve
+    // on every platform.
+    #[test]
+    fn normalize_impressions_on_all_platforms() {
+        for platform in [Platform::LinkedIn, Platform::X, Platform::Instagram] {
+            assert_eq!(
+                normalize_metric_name(platform, "impressions"),
+                Some(CanonicalMetric::Impressions),
+                "impressions must normalize on {platform:?}"
+            );
+        }
     }
 }

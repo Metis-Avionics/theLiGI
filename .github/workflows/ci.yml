@@ -15,11 +15,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
-      - name: Restore theMQL and theDAF dependencies
+      - name: Restore theMQL, theDAF and mitred dependencies
         shell: pwsh
         run: |
           if (-not (Test-Path ..\theMQL\Cargo.toml)) { git clone https://github.com/RAliane-REBORN/theMQL.git ..\theMQL }
           if (-not (Test-Path ..\theDAF\Cargo.toml)) { git clone https://github.com/RAliane-REBORN/theDAF.git ..\theDAF }
+          if (-not (Test-Path ..\mitred\Cargo.toml)) { git clone https://github.com/Metis-Avionics/mitred.git ..\mitred }
       - uses: actions-rust-lang/setup-rust-toolchain@v1
         with:
           toolchain: 1.100.0
@@ -45,3 +46,23 @@ jobs:
         run: cargo run -p theligi-xtask -- check
       - name: Scope certification
         run: cargo run -p theligi-xtask -- scope
+
+  matchgorithm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore mitred (matchgorithm lineage)
+        shell: bash
+        run: |
+          if [ ! -f "$GITHUB_WORKSPACE/../mitred/Cargo.toml" ]; then
+            git clone https://github.com/Metis-Avionics/mitred.git "$GITHUB_WORKSPACE/../mitred"
+          fi
+      - uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: 1.100.0
+          components: rustfmt, clippy
+      - name: Matchgorithm suite gate
+        working-directory: ../mitred
+        run: |
+          cargo clippy -p mitred-matchgorithm -- -D warnings
+          cargo test -p mitred-matchgorithm

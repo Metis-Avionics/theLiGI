@@ -16,8 +16,8 @@ theligi-repository = { version = "0.1.0", path = "../repository" }
 theligi-cache = { version = "0.1.0", path = "../cache" }
 theligi-algorithm = { version = "0.1.0", path = "../algorithm" }
 theligi-authorization = { version = "0.1.0", path = "../authorization" }
-daf-application = { version = "0.3.1", path = "../../../theDAF/crates/daf-application", package = "daf-application" }
-daf-cache = { version = "0.3.1", path = "../../../theDAF/crates/daf-cache", package = "daf-cache" }
+daf-application = { version = "0.3.4", path = "../../../theDAF/crates/daf-application", package = "daf-application" }
+daf-six = { version = "0.3.4", path = "../../../theDAF/crates/daf-six", package = "daf-six" }
 
 [lib]
 crate-type = ["rlib"]

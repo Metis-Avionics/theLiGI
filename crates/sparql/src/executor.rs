@@ -1,10 +1,12 @@
-//! Deterministic SPARQL executor stub for theligi-sparql.
-use crate::{SparqlQuery, SparqlResult, SparqlResultType, SparqlSolution};
+//! Deterministic SPARQL executor module for theligi-sparql.
+//!
+//! One authority per concept: the `SparqlExecutor` contract lives at the
+//! crate root; this module re-exports it rather than redefining a second,
+//! shape-identical trait (the historical shadow two definitions created —
+//! see the `use theligi_sparql::*` ambiguity flag from the store-swap review).
+pub use crate::SparqlExecutor;
 
-#[async_trait::async_trait]
-pub trait SparqlExecutor: Send + Sync {
-    async fn execute(&self, query: &SparqlQuery) -> SparqlResultType<SparqlResult>;
-}
+use crate::{SparqlQuery, SparqlResult, SparqlResultType, SparqlSolution};
 
 /// Stub executor that echoes the query text as a single solution row.
 pub struct StubSparqlExecutor {

@@ -175,6 +175,8 @@ acquisition = "theligi-acquisition"
 http = "theligi-http"
 browser = "theligi-browser"
 document = "theligi-document"
+tabular = "theligi-tabular"
+ads = "theligi-ads"
 
 platform = "theligi-platform"
 linkedin = "theligi-linkedin"
@@ -513,6 +515,37 @@ knowledge_graph = true
 direct_backend_access_forbidden = true
 
 # ============================================================
+# Tabular ingestion
+# ============================================================
+
+[tabular]
+owner = "theligi-tabular"
+rust_native = true
+formats = ["csv", "xlsx"]
+deterministic = true
+provenance_first = true
+emit_typed_message = true
+
+[ads]
+owner = "theligi-ads"
+transport = "browser"
+live_scraping = true
+rate_limited = true
+provenance_first = true
+output = "typed_message"
+
+[ads.matching]
+engine = "mitred-matchgorithm"
+topic_to_format_assignment = true
+
+[campaign_attribution]
+model = "Campaign -> CommercialOutcome"
+outcome_kinds = ["impression", "engagement", "mql", "sql"]
+outcomes_user_supplied = true
+inference_recommendation_only = true
+ground_truth_only_when_outcome_present = true
+
+# ============================================================
 # Topic intelligence
 # ============================================================
 
@@ -599,6 +632,85 @@ trace = true
 [inference.authority]
 recommendation_only = true
 automatic_publish = false
+
+[inference.suite]
+# The matching/learning suite behind the deterministic and learned inference
+# tasks (theligi-inference::matchgorithm_engine); the GNN encoder path stays
+# fail-closed (ModelNotLoaded) until a trained model is registered.
+provider = "mitred-matchgorithm"
+version = "0.1.0"
+kmeans = true
+gbdt_boosting = true
+optimal_assignment = true
+deterministic_seed = "0x4D455449"
+provenance_recorded = true
+
+# SPC/DOE/MSA authority for regime analysis and measurement health
+# (theligi-inference::spc_analyzer; I-MR charts + WECO/Nelson rules).
+[inference.suite.spc]
+provider = "mitred-lean"
+version = "0.1.0"
+imr_chart = true
+weco_nelson_rules = true
+regime_classification = "deterministic_tail_vs_baseline_v1"
+
+# Monte Carlo backtest/forward-test (theligi-inference::mc_backtest);
+# convergence accumulator + seeded batch derivation from economic-prv.
+[inference.suite.monte_carlo]
+provider = "prv-monte-carlo"
+version = "0.2.3"
+forward_test = true
+walk_forward_backtest = true
+convergence_accumulator = true
+deterministic_seeds = true
+distribution_not_point_estimate = true
+# PR-9 (economic-prv) run discipline, adopted:
+antithetic_pairs = true
+control_variate = true
+batch_stamp_validation = true
+skill_vs_persistence = true
+known_limitations_recorded = ["level_forecast_loses_on_ramps", "truncation_makes_antithetic_approximate"]
+
+# Per-post risk/volatility (BSM) and pacing (Almgren-Chriss) from
+# mitred-economics; disclosed assumptions and falsifiability required.
+[inference.suite.economics]
+provider = "mitred-economics"
+version = "0.1.0"
+bsm = true
+almgren_chriss_scheduler = true
+disclosure_required = true
+week_horizon_non_contract_noted = true
+
+# Sparse GNN encoder training (theligi-inference::gnn): the lean SPC
+# pipeline supplies features/baselines, the matchgorithm suite trains
+# (Adam over the structural-autoencoder objective); GeLU is the default
+# hidden activation (exact Φ from mitred-economics, ReLU switchable).
+[inference.gnn]
+sparse = true
+csr_adjacency = true
+degree_cap = 32
+latent_dim_default = 8
+hidden_activation = "gelu"
+optimizer = "adam_matchgorithm"
+he_init_seeded = true
+feature_zscore = true
+validation_early_stop = true
+memory_caps_fail_closed = true
+laptop_profile = "6.7GB/8 threads, ~6.4KB params per model at defaults"
+gpu_path = "deferred_wave_feature_gated_hook"
+
+# Bayesian evaluation loop (theligi-inference::bayes): conjugate
+# posteriors in data space only — Beta-Binomial skill reports vs the
+# persistence baseline, Boltzmann model selection across the GA/sweep
+# population, Thompson-sampling hyperparameter allocation. No GP/MCMC/
+# weight-space inference at this scale (documented scale decision).
+[inference.bayes]
+beta_binomial_skill = true
+credible_intervals = true
+model_selection_posterior = "boltzmann_tau_recorded"
+thompson_allocation = true
+weight_space_inference = false
+evidence_guard = "wide_ci_flagged_below_20_updates"
 
 [agentic]
 owner = "theligi-rig-agentic"

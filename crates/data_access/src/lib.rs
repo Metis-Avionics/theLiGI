@@ -112,19 +112,21 @@ where
     }
 }
 
-/// Concrete data access implementation backed by a `daf_cache::HierarchicalCache`.
+/// Concrete data access implementation backed by the theSix-native DAF cache
+/// ladder (`daf-six::DafCache` = `thesix::CacheManager<String, DafCacheValue,
+/// thesix::StrictPolicy>`; generation-based invalidation authority).
 pub struct HierarchicalDataAccess {
-    cache: Arc<daf_cache::HierarchicalCache>,
+    cache: std::sync::Arc<daf_six::DafCache>,
 }
 
 impl HierarchicalDataAccess {
     #[must_use]
-    pub fn new(cache: Arc<daf_cache::HierarchicalCache>) -> Self {
+    pub fn new(cache: std::sync::Arc<daf_six::DafCache>) -> Self {
         Self { cache }
     }
 
     #[must_use]
-    pub fn cache(&self) -> &Arc<daf_cache::HierarchicalCache> {
+    pub fn cache(&self) -> &std::sync::Arc<daf_six::DafCache> {
         &self.cache
     }
 }
