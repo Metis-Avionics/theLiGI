@@ -16,3 +16,6 @@ daf-algorithms = { version = "0.3.1", path = "../../../theDAF/crates/daf-algorit
 
 [lib]
 crate-type = ["rlib"]
+
+[dev-dependencies]
+tokio = { workspace = true }
