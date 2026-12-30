@@ -87,7 +87,7 @@ themql-schema = { version = "0.2.0", path = "../../theMQL/crates/themql-schema",
 
 daf-core = { version = "0.3.1", path = "../../theDAF/crates/daf-core", package = "daf-core" }
 daf-repository = { version = "0.3.1", path = "../../theDAF/crates/daf-repository", package = "daf-repository" }
-daf-cache = { version = "0.3.1", path = "../../theDAF/crates/daf-cache", package = "daf-cache" }
+daf-cache = { version = "0.3.1", package = "daf-cache" }
 daf-algorithms = { version = "0.3.1", path = "../../theDAF/crates/daf-algorithms", package = "daf-algorithms" }
 daf-runtime = { version = "0.3.1", path = "../../theDAF/crates/daf-runtime", package = "daf-runtime" }
 daf-messaging = { version = "0.3.1", path = "../../theDAF/crates/daf-messaging", package = "daf-messaging" }

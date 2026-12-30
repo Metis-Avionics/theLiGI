@@ -680,12 +680,17 @@ dependencies = [
 
 [[package]]
 name = "daf-cache"
-version = "0.3.2"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "44f5820976c23141113db045a1ee0d9c2c971e9de84350378485f620dbadb7e8"
 dependencies = [
  "async-trait",
  "daf-core",
  "lru",
  "moka",
+ "serde",
+ "serde_json",
+ "thiserror",
  "tokio",
  "tracing",
 ]
