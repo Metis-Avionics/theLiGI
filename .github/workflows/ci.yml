@@ -18,7 +18,7 @@ jobs:
       - name: Restore theMQL and theDAF dependencies
         shell: pwsh
         run: |
-          if (-not (Test-Path ..\theMQL\Cargo.toml)) { git clone https://github.com/RAliane-REBORN/theMQL.git ..\theMQL }
+          if (-not (Test-Path ..\..\theMQL\Cargo.toml)) { git clone https://github.com/RAliane-REBORN/theMQL.git ..\..\theMQL }
           if (-not (Test-Path ..\theDAF\Cargo.toml)) { git clone https://github.com/RAliane-REBORN/theDAF.git ..\theDAF }
       - uses: actions-rust-lang/setup-rust-toolchain@v1
         with:
