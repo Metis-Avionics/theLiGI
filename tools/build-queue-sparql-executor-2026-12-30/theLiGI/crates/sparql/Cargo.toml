@@ -1,0 +1,18 @@
+[package]
+name = "theligi-sparql"
+version = "0.1.1"
+edition = "2024"
+license = "MIT"
+description = "Rust-native theLiGI component."
+
+[dependencies]
+serde = { workspace = true }
+uuid = { workspace = true }
+thiserror = { workspace = true }
+async-trait = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+oxigraph = { workspace = true }
+
+[lib]
+crate-type = ["rlib"]
