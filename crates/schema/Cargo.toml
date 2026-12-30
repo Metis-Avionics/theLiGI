@@ -12,4 +12,4 @@ crate-type = ["rlib"]
 theligi-core = { version = "0.1.0", path = "../core" }
 serde = { workspace = true, features = ["derive"] }
 uuid = { workspace = true, features = ["v4", "serde"] }
-themql-schema = { version = "0.2.0", path = "../../../theMQL/crates/themql-schema", package = "themql-schema" }
+themql-schema = { version = "0.2.0", path = "../../../../theMQL/crates/themql-schema", package = "themql-schema" }

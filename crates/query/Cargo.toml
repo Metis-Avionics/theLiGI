@@ -14,4 +14,4 @@ theligi-context = { version = "0.1.0", path = "../context" }
 serde = { workspace = true, features = ["derive"] }
 thiserror = { workspace = true }
 serde_json = { workspace = true }
-themql-query = { version = "0.2.0", path = "../../../theMQL/crates/themql-query", package = "themql-query" }
+themql-query = { version = "0.2.0", path = "../../../../theMQL/crates/themql-query", package = "themql-query" }
