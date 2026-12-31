@@ -15,13 +15,21 @@ pub enum InstagramError {
 
 pub type Result<T> = std::result::Result<T, InstagramError>;
 
-/// Stub Instagram adapter.
+/// Instagram adapter; every operation fails closed until configured.
 pub struct InstagramAdapter;
 
 #[async_trait::async_trait]
 impl Platform for InstagramAdapter {
     async fn authenticate(&self) -> PlatformResult<()> {
-        Ok(())
+        // Fail-closed (2026-12-19 scaffold audit): no Instagram credentials or
+        // client are configured in this adapter, so authentication must
+        // refuse. The previous `Ok(())` reported an authenticated session
+        // that did not exist — a fail-open hole for any caller gating work
+        // on `authenticate()`. Matches every other operation in this stub,
+        // which already returns a typed not-configured error.
+        Err(PlatformError::Authentication(
+            "Instagram authentication is not configured".into(),
+        ))
     }
 
     async fn resolve_identity(&self) -> PlatformResult<Identity> {
@@ -71,5 +79,19 @@ impl Platform for InstagramAdapter {
         Err(PlatformError::Fetch(
             "Instagram metrics reader is not configured".into(),
         ))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn authenticate_refuses_when_not_configured() {
+        let result = InstagramAdapter.authenticate().await;
+        assert!(
+            matches!(result, Err(PlatformError::Authentication(_))),
+            "unconfigured adapter must not report an authenticated session"
+        );
     }
 }

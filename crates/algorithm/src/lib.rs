@@ -231,6 +231,15 @@ impl Algorithm for EvidenceScorer {
 }
 
 /// GNN inference input and output.
+///
+/// Disposition (2026-12-19, scaffold audit): **fail-closed closure, not a
+/// model.** No trained GNN exists in this tree (sparse-GNN work is spec-only,
+/// PR #7 not checked out), so `execute` refuses with
+/// [`AlgorithmError::NotImplemented`]. Returning zero vectors — the previous
+/// behaviour — fabricated an inference result indistinguishable from a real
+/// all-zero embedding; that fail-open hole is closed. Build a real model
+/// behind this trait or delete the surface; do not restore a placeholder
+/// output.
 #[derive(Debug, Clone)]
 pub struct GnnInferenceInput {
     pub node_features: Vec<Vec<f64>>,
@@ -251,8 +260,23 @@ impl Algorithm for GnnInference {
         "gnn_inference"
     }
 
-    async fn execute(&self, input: Self::Input) -> Result<Self::Output, AlgorithmError> {
-        let output = vec![0.0; input.node_features.len()];
-        Ok(output)
+    async fn execute(&self, _input: Self::Input) -> Result<Self::Output, AlgorithmError> {
+        Err(AlgorithmError::NotImplemented)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn gnn_inference_refuses_instead_of_fabricating_zero_vectors() {
+        let result = GnnInference
+            .execute(GnnInferenceInput {
+                node_features: vec![vec![1.0, 2.0], vec![3.0, 4.0]],
+                edge_indices: vec![(0, 1)],
+            })
+            .await;
+        assert!(matches!(result, Err(AlgorithmError::NotImplemented)));
     }
 }
