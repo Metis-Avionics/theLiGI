@@ -85,9 +85,9 @@ themql-telemetry = { version = "0.2.0", path = "../../theMQL/crates/themql-telem
 themql-artifact = { version = "0.2.0", path = "../../theMQL/crates/themql-artifact", package = "themql-artifact" }
 themql-schema = { version = "0.2.0", path = "../../theMQL/crates/themql-schema", package = "themql-schema" }
 
-daf-core = { version = "0.3.1", path = "../../theDAF/crates/daf-core", package = "daf-core" }
+daf-core = { version = "0.4.0", path = "../../theDAF/crates/daf-core", package = "daf-core" }
 daf-repository = { version = "0.3.1", path = "../../theDAF/crates/daf-repository", package = "daf-repository" }
-daf-six = { version = "0.3.1", path = "../../theDAF/crates/daf-six", package = "daf-six" }
+daf-six = { version = "0.4.0", path = "../../theDAF/crates/daf-six", package = "daf-six" }
 daf-algorithms = { version = "0.3.1", path = "../../theDAF/crates/daf-algorithms", package = "daf-algorithms" }
 daf-runtime = { version = "0.3.1", path = "../../theDAF/crates/daf-runtime", package = "daf-runtime" }
 daf-messaging = { version = "0.3.1", path = "../../theDAF/crates/daf-messaging", package = "daf-messaging" }
