@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write # Required for the crates.io trusted-publishing OIDC exchange
 
 concurrency:
   group: crates-io-publisher
@@ -30,19 +31,33 @@ jobs:
         with:
           toolchain: 1.100.0
 
+      - name: Authenticate to crates.io (trusted publishing)
+        uses: rust-lang/crates-io-auth-action@v1
+        id: auth
+
       - name: Publish first unpublished crate
         env:
-          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
         shell: bash
         run: |
           set -euo pipefail
-          test -n "${CARGO_REGISTRY_TOKEN:-}" || { echo 'CARGO_REGISTRY_TOKEN is not configured'; exit 1; }
+          test -n "${CARGO_REGISTRY_TOKEN:-}" || { echo 'crates.io trusted-publishing token exchange failed'; exit 1; }
 
-          # Dependency order. The first four are already published; reruns skip
-          # every exact version already visible in the crates.io API.
+          # Dependency order. Crates with a crates.io trusted-publishing
+          # configuration (Metis-Avionics/theLiGI + this workflow) publish
+          # keylessly and are attempted first: theligi-browser,
+          # theligi-algorithm, theligi-artifact, theligi-authorization.
+          # Every other crate below does not exist on crates.io yet; a
+          # trusted-publishing token cannot create a new crate (crates.io
+          # requires an API-token first publish before a trusted publisher
+          # can be configured), so the run stops at the first such crate
+          # until it has been bootstrapped once and configured.
+          # Reruns skip every exact version already visible in the
+          # crates.io API.
           crates=(
-            theligi-browser theligi-document theligi-http theligi-acquisition
-            theligi-algorithm theligi-artifact theligi-authorization theligi-cache
+            theligi-browser theligi-algorithm theligi-artifact theligi-authorization
+            theligi-document theligi-http theligi-acquisition
+            theligi-cache
             theligi-certification theligi-tui theligi-cli theligi-content
             theligi-core theligi-context theligi-repository theligi-data-access
             theligi-platform theligi-server theligi-desktop theligi-evidence
