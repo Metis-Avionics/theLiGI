@@ -112,19 +112,22 @@ where
     }
 }
 
-/// Concrete data access implementation backed by a `daf_cache::HierarchicalCache`.
+/// Concrete data access implementation backed by the native thesix cache
+/// ladder (`daf_six::DafCache`, a `thesix::CacheManager`). Replaced the
+/// retired `daf_cache::HierarchicalCache` in the 2026-12-31 migration: the
+/// hierarchy now lives inside the thesix manager, not in a daf-cache type.
 pub struct HierarchicalDataAccess {
-    cache: Arc<daf_cache::HierarchicalCache>,
+    cache: Arc<daf_six::DafCache>,
 }
 
 impl HierarchicalDataAccess {
     #[must_use]
-    pub fn new(cache: Arc<daf_cache::HierarchicalCache>) -> Self {
+    pub fn new(cache: Arc<daf_six::DafCache>) -> Self {
         Self { cache }
     }
 
     #[must_use]
-    pub fn cache(&self) -> &Arc<daf_cache::HierarchicalCache> {
+    pub fn cache(&self) -> &Arc<daf_six::DafCache> {
         &self.cache
     }
 }

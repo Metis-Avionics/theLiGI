@@ -11,14 +11,20 @@
 //!   - `Message`, `Subject`, `Operation`, `Payload`, `Metadata`
 //!
 //! From **theDAF** (`daf-core`):
-//!   - `ResourceId`, `UserId`, `CacheEntry`, `Tier`
+//!   - `ResourceId`, `UserId`
+//!
+//! The former `CacheEntry`/`Tier` re-exports were removed in the
+//! 2026-12-31 daf-cache retirement migration: daf-core no longer defines
+//! them. The cache surface now lives in `daf-six`/`thesix`
+//! (`daf_six::DafCache`, `DafCacheValue`, `Generation`) and theLiGI's own
+//! tier type is `theligi_cache::CacheTier`.
 //!
 //! theLiGI extensions:
 //!   - `ResourceIdentity`, `Lineage`, `SchemaVersion`
 //!   - `CoreError`
 
 #[allow(deprecated)]
-pub use daf_core::{CacheEntry, ResourceId, Tier, UserId};
+pub use daf_core::{ResourceId, UserId};
 pub use themql_core::{
     CausationId, CorrelationId, Message, MessageId, Metadata, Operation, Payload, Subject, TraceId,
 };
