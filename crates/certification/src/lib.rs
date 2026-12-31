@@ -505,8 +505,13 @@ fn check_path(checks: &mut Vec<CertificationCheck>, path: &Path, name: &str) {
 }
 
 fn check_sibling(checks: &mut Vec<CertificationCheck>, root: &Path, name: &str) {
+    // Canonical layout: siblings sit two levels up from the workspace root,
+    // matching the root manifest anchor (`../../theDAF`, `../../theMQL`) and
+    // both workflow restore paths. One canonical location only: if the
+    // sibling is not there, the check reports it missing (fail-closed).
     let path = root
         .parent()
+        .and_then(Path::parent)
         .map_or_else(|| PathBuf::from(name), |parent| parent.join(name));
     checks.push(CertificationCheck {
         name: format!("sibling_{name}"),

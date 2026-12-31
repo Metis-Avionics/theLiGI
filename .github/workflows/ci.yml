@@ -1,12 +1,15 @@
 name: CI
 
+
 on:
   push:
     branches: [main, master]
   pull_request:
 
+
 env:
   CARGO_TERM_COLOR: always
+
 
 jobs:
   verify:
@@ -19,7 +22,7 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Test-Path ..\..\theMQL\Cargo.toml)) { git clone https://github.com/RAliane-REBORN/theMQL.git ..\..\theMQL }
-          if (-not (Test-Path ..\theDAF\Cargo.toml)) { git clone https://github.com/RAliane-REBORN/theDAF.git ..\theDAF }
+          if (-not (Test-Path ..\..\theDAF\Cargo.toml)) { git clone https://github.com/RAliane-REBORN/theDAF.git ..\..\theDAF }
       - uses: actions-rust-lang/setup-rust-toolchain@v1
         with:
           toolchain: 1.100.0

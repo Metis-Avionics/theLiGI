@@ -15,4 +15,4 @@ serde = { workspace = true }
 uuid = { workspace = true }
 async-trait = { workspace = true }
 blake3 = { workspace = true }
-themql-artifact = { version = "0.2.0", path = "../../../theMQL/crates/themql-artifact", package = "themql-artifact" }
+themql-artifact = { version = "0.2.0", path = "../../../../theMQL/crates/themql-artifact", package = "themql-artifact" }

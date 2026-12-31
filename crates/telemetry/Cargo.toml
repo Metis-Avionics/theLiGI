@@ -16,4 +16,4 @@ serde_json = { workspace = true }
 uuid = { workspace = true }
 async-trait = { workspace = true }
 chrono = { workspace = true }
-themql-telemetry = { version = "0.2.0", path = "../../../theMQL/crates/themql-telemetry", package = "themql-telemetry" }
+themql-telemetry = { version = "0.2.0", path = "../../../../theMQL/crates/themql-telemetry", package = "themql-telemetry" }

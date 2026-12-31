@@ -156,77 +156,93 @@ where
 }
 
 use async_trait::async_trait;
-use daf_cache::HierarchicalCache;
-use daf_core::Cache as DafCache;
+use daf_six::{DafCache, DafCacheExt, DafCacheValue};
 
-/// Adapter that wraps a `daf_cache::HierarchicalCache` and implements
-/// `theligi_cache::Cache`, routing tier-aware operations to the appropriate
-/// underlying tier.
-#[derive(Debug, Clone)]
-pub struct HierarchicalCacheWrapper<V> {
-    inner: HierarchicalCache,
+/// Adapter over the native `daf_six::DafCache` (a `thesix::CacheManager`
+/// L0..L5 ladder) implementing `theligi_cache::Cache`.
+///
+/// Migration notes (daf-cache retirement, 2026-12-31):
+/// - The retired `daf_cache::HierarchicalCache` took one backend per tier and
+///   routed each operation to the named tier. The thesix manager owns the
+///   ladder: placement is decided by its `StrictPolicy`, so the `tier`
+///   argument of the theLiGI `Cache` trait is accepted as an advisory hint
+///   and no longer selects a backend. Hierarchy behaviour belongs to thesix;
+///   daf-six owns no hierarchy backends.
+/// - Values are stored as `DafCacheValue::Plain` (JSON bytes): the old
+///   `Arc<dyn Any>` downcast contract is replaced by serde round-trip, so
+///   `V` is now bounded by `Serialize + DeserializeOwned` instead of `Any`.
+/// - The thesix surface has no `delete_prefix`/`clear` (invalidation there
+///   is generation-based). This wrapper tracks the keys it wrote and serves
+///   both operations over that instance-local index, matching the scope the
+///   retired per-instance caches had.
+#[derive(Clone)]
+pub struct SixCacheWrapper<V> {
+    inner: Arc<DafCache>,
+    keys: Arc<DashMap<String, ()>>,
     _marker: std::marker::PhantomData<V>,
 }
 
-impl<V> HierarchicalCacheWrapper<V> {
+impl<V> std::fmt::Debug for SixCacheWrapper<V> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // `thesix::CacheManager` is not `Debug`; report the tracked-key count.
+        f.debug_struct("SixCacheWrapper")
+            .field("tracked_keys", &self.keys.len())
+            .finish_non_exhaustive()
+    }
+}
+
+/// Backwards-compatible name for [`SixCacheWrapper`]; the hierarchy now
+/// lives inside the thesix manager rather than in this adapter.
+pub type HierarchicalCacheWrapper<V> = SixCacheWrapper<V>;
+
+impl<V> SixCacheWrapper<V> {
     #[must_use]
-    pub fn new(
-        l0: Option<Arc<dyn DafCache>>,
-        l1: Arc<dyn DafCache>,
-        l2: Arc<dyn DafCache>,
-        l3: Arc<dyn DafCache>,
-        l4: Arc<dyn DafCache>,
-        l5: Option<Arc<dyn DafCache>>,
-    ) -> Self {
+    pub fn new(inner: Arc<DafCache>) -> Self {
         Self {
-            inner: HierarchicalCache::new(l0, l1, l2, l3, l4, l5),
+            inner,
+            keys: Arc::new(DashMap::new()),
             _marker: std::marker::PhantomData,
         }
     }
 
+    /// Wrap a freshly built native thesix ladder (`daf_six::native_cache`).
     #[must_use]
-    pub fn inner(&self) -> &HierarchicalCache {
+    pub fn new_native() -> Self {
+        Self::new(daf_six::native_cache())
+    }
+
+    #[must_use]
+    pub fn inner(&self) -> &Arc<DafCache> {
         &self.inner
     }
 }
 
 #[async_trait]
-impl<V> Cache for HierarchicalCacheWrapper<V>
+impl<V> Cache for SixCacheWrapper<V>
 where
-    V: std::any::Any + Send + Sync + Clone + 'static,
+    V: Send + Sync + Clone + serde::Serialize + serde::de::DeserializeOwned + 'static,
 {
     type Value = V;
 
     async fn get(
         &self,
         key: &CacheKey,
-        tier: CacheTier,
+        _tier: CacheTier,
     ) -> Result<Option<Self::Value>, CacheError> {
         let key_str = format!("{}:{}", key.namespace, key.key);
-        let entry = match tier {
-            CacheTier::L0 => self.inner.l0().unwrap().get(&key_str).await?,
-            CacheTier::L1 => self.inner.l1().get(&key_str).await?,
-            CacheTier::L2 => self.inner.l2().get(&key_str).await?,
-            CacheTier::L3 => self.inner.l3().get(&key_str).await?,
-            CacheTier::L4 => self.inner.l4().get(&key_str).await?,
-            CacheTier::L5 => {
-                self.inner
-                    .l5()
-                    .map_or(self.inner.l4(), |l5| l5)
-                    .get(&key_str)
-                    .await?
-            }
-        };
-        match entry {
-            Some(e) => {
-                let arc = e.value.downcast::<V>().map_err(|_| {
+        match self.inner.daf_get(&key_str).await? {
+            Some(DafCacheValue::Plain(bytes)) => {
+                Ok(Some(serde_json::from_slice(&bytes).map_err(|e| {
                     CacheError::Internal(format!(
-                        "type mismatch in cache; expected {}",
+                        "type mismatch in cache; expected {} ({e})",
                         std::any::type_name::<V>()
                     ))
-                })?;
-                Ok(Some((*arc).clone()))
+                })?))
             }
+            Some(_) => Err(CacheError::Internal(format!(
+                "type mismatch in cache; expected {} (non-Plain daf cache value)",
+                std::any::type_name::<V>()
+            ))),
             None => Ok(None),
         }
     }
@@ -235,59 +251,53 @@ where
         &self,
         key: CacheKey,
         value: Self::Value,
-        tier: CacheTier,
+        _tier: CacheTier,
         _ttl_seconds: Option<u64>,
     ) -> Result<(), CacheError> {
         let key_str = format!("{}:{}", key.namespace, key.key);
-        let any: Arc<dyn std::any::Any + Send + Sync> = Arc::new(value);
-        match tier {
-            CacheTier::L0 => self.inner.l0().unwrap().set(key_str, any).await?,
-            CacheTier::L1 => self.inner.l1().set(key_str, any).await?,
-            CacheTier::L2 => self.inner.l2().set(key_str, any).await?,
-            CacheTier::L3 => self.inner.l3().set(key_str, any).await?,
-            CacheTier::L4 => self.inner.l4().set(key_str, any).await?,
-            CacheTier::L5 => {
-                if let Some(l5) = self.inner.l5() {
-                    l5.set(key_str, any).await?;
-                } else {
-                    self.inner.l1().set(key_str, any).await?;
-                }
-            }
-        }
+        let bytes = serde_json::to_vec(&value)?;
+        self.inner
+            .daf_set(&key_str, DafCacheValue::Plain(bytes))
+            .await?;
+        self.keys.insert(key_str, ());
         Ok(())
     }
 
-    async fn delete(&self, key: &CacheKey, tier: CacheTier) -> Result<(), CacheError> {
+    async fn delete(&self, key: &CacheKey, _tier: CacheTier) -> Result<(), CacheError> {
         let key_str = format!("{}:{}", key.namespace, key.key);
-        match tier {
-            CacheTier::L0 => self.inner.l0().unwrap().delete(&key_str).await?,
-            CacheTier::L1 => self.inner.l1().delete(&key_str).await?,
-            CacheTier::L2 => self.inner.l2().delete(&key_str).await?,
-            CacheTier::L3 => self.inner.l3().delete(&key_str).await?,
-            CacheTier::L4 => self.inner.l4().delete(&key_str).await?,
-            CacheTier::L5 => {
-                if let Some(l5) = self.inner.l5() {
-                    l5.delete(&key_str).await?;
-                } else {
-                    self.inner.l1().delete(&key_str).await?;
-                }
-            }
-        }
+        self.inner.daf_remove(&key_str).await?;
+        self.keys.remove(&key_str);
         Ok(())
     }
 
     async fn delete_prefix(&self, prefix: &str) -> Result<u64, CacheError> {
-        Ok(DafCache::delete_prefix(&self.inner, prefix).await?)
+        let matching: Vec<String> = self
+            .keys
+            .iter()
+            .filter(|entry| entry.key().starts_with(prefix))
+            .map(|entry| entry.key().clone())
+            .collect();
+        let mut removed = 0u64;
+        for key_str in &matching {
+            self.inner.daf_remove(key_str).await?;
+            self.keys.remove(key_str);
+            removed += 1;
+        }
+        Ok(removed)
     }
 
     async fn clear(&self, _tier: Option<CacheTier>) -> Result<(), CacheError> {
-        DafCache::clear(&self.inner).await?;
+        let all: Vec<String> = self.keys.iter().map(|entry| entry.key().clone()).collect();
+        for key_str in &all {
+            self.inner.daf_remove(key_str).await?;
+            self.keys.remove(key_str);
+        }
         Ok(())
     }
 }
 
-impl From<daf_core::CacheError> for CacheError {
-    fn from(e: daf_core::CacheError) -> Self {
+impl From<daf_six::CacheError> for CacheError {
+    fn from(e: daf_six::CacheError) -> Self {
         CacheError::Internal(e.to_string())
     }
 }
@@ -349,17 +359,8 @@ mod tests {
     }
 
     #[tokio::test]
-    async fn hierarchical_wrapper_set_get_round_trip() {
-        let l1 = Arc::new(daf_cache::MemoryCache::new(1024)) as Arc<dyn DafCache>;
-        let l2 = Arc::new(daf_cache::MokaCache::new(1024)) as Arc<dyn DafCache>;
-        let cache = HierarchicalCacheWrapper::<String>::new(
-            None,
-            l1.clone(),
-            l2,
-            l1.clone(),
-            l1.clone(),
-            None,
-        );
+    async fn six_wrapper_set_get_round_trip() {
+        let cache = SixCacheWrapper::<String>::new_native();
         let key = CacheKey::new("ns", "key");
         cache
             .set(key.clone(), "value".to_string(), CacheTier::L1, None)
@@ -367,5 +368,38 @@ mod tests {
             .unwrap();
         let result: Option<String> = cache.get(&key, CacheTier::L1).await.unwrap();
         assert_eq!(result, Some("value".to_string()));
+    }
+
+    #[tokio::test]
+    async fn six_wrapper_delete_and_prefix() {
+        let cache = SixCacheWrapper::<i32>::new_native();
+        cache
+            .set(CacheKey::new("ns", "a:1"), 1, CacheTier::L1, None)
+            .await
+            .unwrap();
+        cache
+            .set(CacheKey::new("ns", "a:2"), 2, CacheTier::L1, None)
+            .await
+            .unwrap();
+        cache
+            .set(CacheKey::new("ns", "b:1"), 3, CacheTier::L1, None)
+            .await
+            .unwrap();
+        let deleted = cache.delete_prefix("ns:a:").await.unwrap();
+        assert_eq!(deleted, 2);
+        let result: Option<i32> = cache
+            .get(&CacheKey::new("ns", "b:1"), CacheTier::L1)
+            .await
+            .unwrap();
+        assert_eq!(result, Some(3));
+        cache
+            .delete(&CacheKey::new("ns", "b:1"), CacheTier::L1)
+            .await
+            .unwrap();
+        let result: Option<i32> = cache
+            .get(&CacheKey::new("ns", "b:1"), CacheTier::L1)
+            .await
+            .unwrap();
+        assert!(result.is_none());
     }
 }
