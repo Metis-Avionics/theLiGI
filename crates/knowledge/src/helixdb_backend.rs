@@ -1,4 +1,9 @@
 //! `HelixDB` boundary. The concrete `HelixDB` client is supplied at composition time.
+//!
+//! Operational graph authority; `HelixDB` runtime integration is pending (the
+//! helix CLI integration is a separate workstream). Until then this type remains
+//! the `DashMap` stand-in behind `DualStoreProjection`: same `KnowledgeStore`
+//! surface, no operational graph semantics, no vector intelligence.
 use crate::{KnowledgeError, KnowledgeId, KnowledgeStore, ProjectedFact, Result, StoreRole};
 use dashmap::DashMap;
 use std::sync::Arc;

@@ -347,6 +347,102 @@ must_emit_message = true
 direct_database_mutation = false
 
 # ============================================================
+# Tabular ingestion
+# ============================================================
+
+[tabular]
+crate = "theligi-tabular"
+
+formats = [
+    "csv",
+    "xlsx"
+]
+
+inputs = [
+    "linkedin_aggregate_analytics"
+]
+
+reports = [
+    "discovery",
+    "engagement",
+    "most_recent_posts",
+    "top_posts",
+    "followers",
+    "audience_demographics",
+    "content_demographics"
+]
+
+[tabular.provenance]
+inherits_from = "acquisition.provenance"
+content_hash_algorithm = "blake3"
+parser_version_required = true
+extraction_rule_version_required = true
+
+[tabular.pipeline]
+parse = true
+validate = true
+normalize = true
+emit_typed_message = true
+store_projection = "knowledge"
+
+[tabular.rules]
+deterministic_parsing = true
+fail_closed_on_malformed_rows = true
+no_direct_store_mutation = true
+no_secret_ingestion = true
+
+# ============================================================
+# Ads libraries (live scraping)
+# ============================================================
+
+[ads]
+crate = "theligi-ads"
+
+libraries = [
+    "linkedin_ad_library",
+    "meta_ad_library",
+    "google_ads_transparency"
+]
+
+[ads.acquisition]
+transport = "browser"
+live_scraping_from_day_one = true
+rate_limited = true
+
+[ads.provenance]
+inherits_from = "acquisition.provenance"
+
+[ads.output]
+must_emit_message = true
+direct_database_mutation = false
+
+[ads.matching]
+topic_to_format_solver = "matchgorithm_assignment"
+outcome_kinds_matched = [
+    "mql",
+    "sql"
+]
+
+# ============================================================
+# Campaign attribution
+# ============================================================
+
+[campaign_attribution]
+model = "Campaign -> CommercialOutcome"
+
+outcome_kinds = [
+    "impression",
+    "engagement",
+    "mql",
+    "sql"
+]
+
+[campaign_attribution.rules]
+outcomes_user_supplied = true
+inference_recommendation_only = true
+ground_truth_only_when_outcome_present = true
+
+# ============================================================
 # Topic
 # ============================================================
 

@@ -14,6 +14,20 @@ async-trait = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }
 dashmap = { workspace = true }
+blake3 = { workspace = true }
+# Same version request thesix 0.6.2 uses for its optional `oxigraph` feature
+# (`oxigraph = "0.5"`, `default-features = false`), so the graph unifies to one
+# oxigraph copy; without `rocksdb` the store is the in-process RDF authority
+# (C++ toolchain stays out of the build).
+oxigraph = { version = "0.5", default-features = false }
+# theSix-native cache ladder for fact/result durability. `=0.6.2` keeps the
+# resolved version the workspace already locks via daf-core; `oxigraph` replaces
+# the L5 stub rung, `pqc` keeps the existing (daf-core identical) feature set.
+thesix = { version = "=0.6.2", default-features = false, features = ["pqc", "oxigraph"] }
+daf-six = { version = "0.3.4", path = "../../../theDAF/crates/daf-six", package = "daf-six" }
+
+[dev-dependencies]
+proptest = { workspace = true }
 
 [lib]
 crate-type = ["rlib"]

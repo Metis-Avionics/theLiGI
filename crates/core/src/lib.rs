@@ -11,14 +11,15 @@
 //!   - `Message`, `Subject`, `Operation`, `Payload`, `Metadata`
 //!
 //! From **theDAF** (`daf-core`):
-//!   - `ResourceId`, `UserId`, `CacheEntry`, `Tier`
+//!   - `ResourceId`, `UserId` (the retired `CacheEntry`/`Tier` identities now
+//!     live in the theSix-native cache authority — see `theligi-cache`)
 //!
 //! theLiGI extensions:
 //!   - `ResourceIdentity`, `Lineage`, `SchemaVersion`
 //!   - `CoreError`
 
 #[allow(deprecated)]
-pub use daf_core::{CacheEntry, ResourceId, Tier, UserId};
+pub use daf_core::{Generation, ResourceId, UserId};
 pub use themql_core::{
     CausationId, CorrelationId, Message, MessageId, Metadata, Operation, Payload, Subject, TraceId,
 };

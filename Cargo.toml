@@ -25,6 +25,8 @@ members = [
     "crates/http",
     "crates/browser",
     "crates/document",
+    "crates/tabular",
+    "crates/ads",
     "crates/platform",
     "crates/linkedin",
     "crates/x",
@@ -77,19 +79,31 @@ theligi-server = { version = "0.1.1", path = "crates/server" }
 theligi-telemetry = { version = "0.1.1", path = "crates/telemetry" }
 
 # Parent architecture inheritance
-themql-core = { version = "0.2.0", path = "../../theMQL/crates/themql-core", package = "themql-core" }
-themql-message = { version = "0.2.0", path = "../../theMQL/crates/themql-message", package = "themql-message" }
-themql-query = { version = "0.2.0", path = "../../theMQL/crates/themql-query", package = "themql-query" }
-themql-runtime = { version = "0.2.0", path = "../../theMQL/crates/themql-runtime", package = "themql-runtime" }
-themql-telemetry = { version = "0.2.0", path = "../../theMQL/crates/themql-telemetry", package = "themql-telemetry" }
-themql-artifact = { version = "0.2.0", path = "../../theMQL/crates/themql-artifact", package = "themql-artifact" }
-themql-schema = { version = "0.2.0", path = "../../theMQL/crates/themql-schema", package = "themql-schema" }
+# Parent checkouts live next to theLiGI at ../theMQL/ and ../theDAF/ (theDAF
+# 0.3.4 band: daf-cache retired, theSix-native cache via daf-six; PQC and
+# agentic surfaces ride daf-crypto / daf-agents).
+themql-core = { version = "0.2.0", path = "../theMQL/crates/themql-core", package = "themql-core" }
+themql-message = { version = "0.2.0", path = "../theMQL/crates/themql-message", package = "themql-message" }
+themql-query = { version = "0.2.0", path = "../theMQL/crates/themql-query", package = "themql-query" }
+themql-runtime = { version = "0.2.0", path = "../theMQL/crates/themql-runtime", package = "themql-runtime" }
+themql-telemetry = { version = "0.2.0", path = "../theMQL/crates/themql-telemetry", package = "themql-telemetry" }
+themql-artifact = { version = "0.2.0", path = "../theMQL/crates/themql-artifact", package = "themql-artifact" }
+themql-schema = { version = "0.2.0", path = "../theMQL/crates/themql-schema", package = "themql-schema" }
 
-daf-core = { version = "0.3.1", path = "../../theDAF/crates/daf-core", package = "daf-core" }
-daf-repository = { version = "0.3.1", path = "../../theDAF/crates/daf-repository", package = "daf-repository" }
-daf-cache = { version = "0.3.1", path = "../../theDAF/crates/daf-cache", package = "daf-cache" }
-daf-algorithms = { version = "0.3.1", path = "../../theDAF/crates/daf-algorithms", package = "daf-algorithms" }
-daf-runtime = { version = "0.3.1", path = "../../theDAF/crates/daf-runtime", package = "daf-runtime" }
-daf-messaging = { version = "0.3.1", path = "../../theDAF/crates/daf-messaging", package = "daf-messaging" }
-daf-http = { version = "0.3.1", path = "../../theDAF/crates/daf-http", package = "daf-http" }
-daf-application = { version = "0.3.1", path = "../../theDAF/crates/daf-application", package = "daf-application" }
+daf-core = { version = "0.3.4", path = "../theDAF/crates/daf-core", package = "daf-core" }
+daf-repository = { version = "0.3.4", path = "../theDAF/crates/daf-repository", package = "daf-repository" }
+daf-six = { version = "0.3.4", path = "../theDAF/crates/daf-six", package = "daf-six" }
+daf-crypto = { version = "0.3.4", path = "../theDAF/crates/daf-crypto", package = "daf-crypto" }
+daf-agents = { version = "0.1.0", path = "../theDAF/crates/daf-agents", package = "daf-agents" }
+daf-resilience = { version = "0.1.0", path = "../theDAF/crates/daf-resilience", package = "daf-resilience" }
+daf-algorithms = { version = "0.3.4", path = "../theDAF/crates/daf-algorithms", package = "daf-algorithms" }
+daf-runtime = { version = "0.3.4", path = "../theDAF/crates/daf-runtime", package = "daf-runtime" }
+daf-messaging = { version = "0.3.4", path = "../theDAF/crates/daf-messaging", package = "daf-messaging" }
+daf-http = { version = "0.3.4", path = "../theDAF/crates/daf-http", package = "daf-http" }
+daf-application = { version = "0.3.4", path = "../theDAF/crates/daf-application", package = "daf-application" }
+
+# Matchgorithm lineage: the algorithm suite (seeded k-means++, GBDT boosting,
+# optimal assignment, gradient descent) ported from the MoreTrash/Matcher
+# crates into mitred — consumed by theligi-inference for deterministic and
+# learned topic/format intelligence.
+mitred-matchgorithm = { version = "0.1.0", path = "../mitred/crates/mitred-matchgorithm", package = "mitred-matchgorithm" }
